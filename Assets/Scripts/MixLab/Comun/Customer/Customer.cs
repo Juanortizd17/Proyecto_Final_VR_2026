@@ -108,6 +108,20 @@ namespace MixLab
 
         public int LookIndex => lookIndex;
 
+        // Desmayo: el cliente se va de espaldas y queda tendido en el suelo, hacia la pista
+        Vector3 seatPos; Quaternion seatRot; float fall;
+
+        void FallOffStool(float dt)
+        {
+            bool fainted = body == Body.Faint && animTime > 0.25f;   // primero pone los ojos en blanco
+            float before = fall;
+            fall = Mathf.MoveTowards(fall, fainted ? 1f : 0f, dt * (fainted ? 1.7f : 3f));
+            if (fall <= 0f && before <= 0f) return;
+            float k = fall * fall * (3f - 2f * fall);
+            transform.rotation = seatRot * Quaternion.Euler(-84f * k, 0f, 0f);     // de espaldas, hacia la pista
+            transform.position = seatPos + Vector3.up * (0.12f * k) + seatRot * Vector3.back * (0.15f * k);
+        }
+
         GameObject CurrentHair()
         {
             int i = (int)Looks[lookIndex].style;
@@ -141,6 +155,7 @@ namespace MixLab
         /// <summary>El cliente actual se va deslizándose y llega otro por el lado contrario.</summary>
         public IEnumerator SwapRoutine(int nextLook)
         {
+            fall = 0f; transform.SetPositionAndRotation(seatPos, seatRot);
             Say("");
             Vector3 home = transform.position;
             Vector3 side = transform.right * 1.6f;
@@ -182,6 +197,7 @@ namespace MixLab
             if (cached) return;
             cached = true;
             mpb = new MaterialPropertyBlock();
+            seatPos = transform.position; seatRot = transform.rotation;
             pivot = transform.Find("Pivot");
             head = pivot.Find("Head");
             pivotPos = pivot.localPosition; pivotRot = pivot.localRotation; headPos = head.localPosition;
@@ -671,8 +687,7 @@ namespace MixLab
                 case Body.Faint:      // se desploma y luego le dan espasmos
                     {
                         float k = Mathf.Clamp01(t / 0.7f); k = k * k * (3f - 2f * k);
-                        rot = pivotRot * Quaternion.Euler(0f, 0f, 80f * k);
-                        pos += Vector3.down * (0.04f * k);
+                        rot = pivotRot;   // todo el cuerpo cae de la silla (FallOffStool)
                         if (t > 1f && Mathf.Repeat(t, 1.1f) < 0.3f)
                         {
                             pos += Random.insideUnitSphere * 0.012f;
@@ -683,6 +698,7 @@ namespace MixLab
             }
             if (heldGlass != null) rot *= Quaternion.Euler(9f, 0f, 0f);   // se inclina hacia el vaso
             pivot.localPosition = pos; pivot.localRotation = rot;
+            FallOffStool(dt);
 
             UpdateHead(dt, t);
             UpdateBlink();

@@ -50,7 +50,7 @@ namespace MixLab
                 adaptive = false;
             }
             if (Application.isBatchMode) adaptive = false;      // en pruebas automáticas no se mide
-            if (Application.isMobilePlatform) ConfigureForHeadset();
+            if (Application.isMobilePlatform) { headsetMode = true; ConfigureForHeadset(); }
             Apply(start);
         }
 
@@ -61,6 +61,8 @@ namespace MixLab
         /// Sin sombras en tiempo real, una sola luz por píxel, sin focos extra y menos público;
         /// el color de discoteca lo siguen dando los materiales que brillan y las baldosas.
         /// </summary>
+        bool headsetMode;
+
         void ConfigureForHeadset()
         {
             QualitySettings.shadows = ShadowQuality.Disable;
@@ -90,6 +92,9 @@ namespace MixLab
 
         void Update()
         {
+            // Con el visor conectado (también por Quest Link, que corre en el PC) se usa el modo liviano de visor:
+            // se dibuja dos veces, una por ojo, a 72-90 cuadros por segundo.
+            if (!headsetMode && UnityEngine.XR.XRSettings.isDeviceActive) { headsetMode = true; ConfigureForHeadset(); Apply(2); return; }
             if (!adaptive || Tier >= 2 || Time.timeScale <= 0f) return;
             if (warmup > 0f) { warmup -= Time.unscaledDeltaTime; return; }
             windowTime += Time.unscaledDeltaTime; windowFrames++;
