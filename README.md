@@ -34,7 +34,7 @@ reproduce tus propias canciones.
 
 ## Requerimientos obligatorios
 
-- [x] **Onboarding**: entrenamiento guiado (moverse, agarrar y verter, agitar, servir) validado con acciones reales; textos para PC y para VR
+- [x] **Onboarding**: entrenamiento guiado (moverse, agarrar y verter, agitar, servir) validado con acciones reales
 - [x] **Interacciones principales**: manipulación física de botellas y vaso, palancas, socket, botones; objetivo claro (el pedido) y progresión (libro, récord)
 - [x] **Eventos dinámicos**: tiempo del turno, paciencia del cliente, *hora pico*, *apagón* (sin etiquetas), mezcla que estalla, 3 desmayos suspenden el turno
 - [x] **Puntuación verificable**: +100 y bono por rapidez, +20 por estabilizar, −30 si estalla, cada reacción suma o resta
@@ -46,7 +46,7 @@ reproduce tus propias canciones.
 1. Instalar `Builds/LaboratorioMezclas.apk` con el visor en modo desarrollador: `adb install -r Builds/LaboratorioMezclas.apk`
 2. Abrirlo desde *Biblioteca › Fuentes desconocidas*.
 
-O desde el PC con **Quest Link**: `Builds/Windows/LaboratorioMezclas.exe -vr`
+O desde el PC con **Quest Link**: `Builds/Windows/LaboratorioMezclas.exe` (abre directo en las gafas)
 
 | Control (VR) | Acción |
 |---|---|
@@ -59,22 +59,6 @@ O desde el PC con **Quest Link**: `Builds/Windows/LaboratorioMezclas.exe -vr`
 | Rayo + gatillo | Botones de los tableros y la rockola |
 
 Guía de prueba con el visor: [docs/PRUEBA_EN_QUEST.md](docs/PRUEBA_EN_QUEST.md)
-
-### PC (mouse y teclado)
-Ejecutar `Builds/Windows/LaboratorioMezclas.exe`, o abrir `Assets/Scenes/MixLab.unity` en Unity y darle **Play**.
-
-| Control (PC) | Acción |
-|---|---|
-| WASD · Mouse | Caminar · mirar |
-| Clic izquierdo sobre un ingrediente | Verter una dosis en el vaso (máximo 4) |
-| Clic izquierdo sobre una palanca | Cambiar temperatura / agitar |
-| Clic izquierdo sobre el vaso | Agarrarlo; luego apunta al cliente y haz clic para servir |
-| Clic izquierdo sobre el lavaplatos | Vaciar el vaso |
-| R · Esc · H | Dejar el vaso · pausa · ayuda |
-| G · N · M | Género · canción · silencio |
-
-**Modo demostración**: `LaboratorioMezclas.exe -autodemo -roundSeconds 70` juega un turno solo y guarda capturas
-(las de la última corrida están en [docs/pc_demo](docs/pc_demo)).
 
 ## Manejo de datos
 
@@ -90,7 +74,7 @@ Ejecutar `Builds/Windows/LaboratorioMezclas.exe`, o abrir `Assets/Scenes/MixLab.
 
 ```
 Assets/
-  Scripts/MixLab/     Comun (24 scripts, el juego) · VR (5, visor) · PC (9, mouse y teclado) — ver LEEME.md
+  Scripts/MixLab/     Core · Data · Interaction · Player · Customer · UI · Ambience — ver LEEME.md
   Scripts/MixLab.asmdef
   Editor/             MixSceneBuilder (genera la escena, también la capa VR), BuildKit, MixSnapshot,
                       MixMusicGenerator, BuildQuest, ProjectSetup

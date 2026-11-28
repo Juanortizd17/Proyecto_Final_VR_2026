@@ -18,7 +18,6 @@ namespace MixLab.Tests
     {
         MixGameManager gm;
         MixGlass glass;
-        MixInteractor hand;
         ShakeLever shake;
         TemperatureLever lever;
         Dictionary<string, Bottle> bottles;
@@ -35,7 +34,6 @@ namespace MixLab.Tests
             gm = MixGameManager.Instance;
             Assert.IsNotNull(gm, "MixGameManager presente");
             glass = Object.FindFirstObjectByType<MixGlass>();
-            hand = Object.FindFirstObjectByType<MixInteractor>();
             shake = Object.FindFirstObjectByType<ShakeLever>();
             lever = Object.FindFirstObjectByType<TemperatureLever>();
             bottles = Object.FindObjectsByType<Bottle>(FindObjectsSortMode.None).ToDictionary(b => b.Ingredient.name);
@@ -152,9 +150,6 @@ namespace MixLab.Tests
             yield return new WaitForSeconds(1.1f);
             Assert.IsTrue(glass.Shaken, "Mezcla agitada");
 
-            hand.TakeGlass();
-            Assert.IsTrue(hand.HoldingGlass);
-            hand.ReleaseGlass();
             Assert.IsTrue(gm.Serve());
             yield return WaitWhileBusy();
 
@@ -199,11 +194,10 @@ namespace MixLab.Tests
         public IEnumerator Tutorial_CompletesWithRealActions()
         {
             var tutorial = Object.FindFirstObjectByType<MixTutorial>();
-            var player = Object.FindFirstObjectByType<DesktopPlayer>();
+            var rig = GameObject.Find("XR Origin (XR Rig)").transform;
             yield return new WaitForSeconds(1.4f);
-            player.SimulateMove(Vector2.left);
-            yield return new WaitForSeconds(1.2f);
-            player.StopSimulation();
+            rig.position += Vector3.left * 0.6f;   // un paso con el joystick
+            yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(1, tutorial.CurrentStep, "Paso 1: moverse");
 
             bottles["Agua"].Pour();
@@ -216,21 +210,10 @@ namespace MixLab.Tests
             yield return new WaitForSeconds(1.1f);
             Assert.AreEqual(3, tutorial.CurrentStep, "Paso 3: agitar");
 
-            hand.TakeGlass(); hand.ReleaseGlass(); gm.Serve();
+            gm.Serve();
             yield return WaitWhileBusy();
             Assert.AreEqual(4, tutorial.CurrentStep, "Paso 4: servir");
             Assert.IsTrue(GameObject.Find("TutorialBoard/StartButton").activeInHierarchy, "Aparece INICIAR TURNO");
-        }
-
-        [UnityTest]
-        public IEnumerator Player_IsBlockedByTheCounter()
-        {
-            var player = Object.FindFirstObjectByType<DesktopPlayer>();
-            player.SimulateMove(Vector2.up);
-            yield return new WaitForSeconds(2f);
-            player.StopSimulation();
-            Assert.Less(player.transform.position.z, 0.5f, "La barra detiene al jugador");
-            Assert.Less(player.transform.position.y, 0.15f, "Sigue en el piso");
         }
 
         [UnityTest]

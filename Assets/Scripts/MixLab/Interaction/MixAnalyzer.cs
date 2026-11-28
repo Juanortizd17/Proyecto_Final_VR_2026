@@ -26,7 +26,6 @@ namespace MixLab
 
         MaterialPropertyBlock mpb;
         MixGameManager gm;
-        MixInteractor hand;
         float fuse;
         int lastBeep = -1;
         bool wasExplosive;
@@ -49,7 +48,6 @@ namespace MixLab
         void Start()
         {
             gm = MixGameManager.Instance;
-            hand = FindFirstObjectByType<MixInteractor>();
         }
 
         void Update()
@@ -72,7 +70,6 @@ namespace MixLab
                 if (fuse <= 0f)
                 {
                     wasExplosive = false;
-                    if (hand != null && hand.HoldingGlass) hand.ReleaseGlass();
                     StartCoroutine(glass.ExplodeAtStation());
                     if (gm != null) gm.GlassExploded();
                 }

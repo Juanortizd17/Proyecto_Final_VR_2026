@@ -15,7 +15,7 @@ namespace MixLab
     public enum PieceShape { Cube, Disc, Stick }
 
     /// <summary>Ingrediente del estante: botella que se vierte o recipiente del que se sacan piezas.</summary>
-    public class Bottle : MixInteractable
+    public class Bottle : MonoBehaviour
     {
         [SerializeField] IngredientData ingredient;
         [SerializeField] MixGlass glass;
@@ -37,6 +37,7 @@ namespace MixLab
         public Vector3 HomePosition => home;
         public Quaternion HomeRotation => homeRot;
         public static bool AnyPouring => anyPouring;
+        public string Verb => verb;
 
         public void Setup(IngredientData data, MixGlass target, GameObject labelObject, float mouth)
         {
@@ -56,19 +57,6 @@ namespace MixLab
 
         /// <summary>Durante el apagón se ocultan las etiquetas: toca reconocer por forma y color.</summary>
         public void SetLabelVisible(bool visible) { if (label) label.SetActive(visible); }
-
-        public override string Prompt(MixInteractor hand)
-        {
-            if (anyPouring || glass.Busy) return null;
-            if (hand.HoldingGlass || !glass.AtHome) return "Deja el vaso en la estación para servir ingredientes";
-            if (glass.IsFull) return "El vaso está lleno (máximo 4)";
-            return $"{verb} {ingredient.displayName} <size=16><color=#B6A8D6>({ingredient.tag})</color></size>";
-        }
-
-        public override bool CanInteract(MixInteractor hand) =>
-            !anyPouring && !glass.Busy && glass.AtHome && !hand.HoldingGlass && !glass.IsFull;
-
-        public override void Interact(MixInteractor hand) => Pour();
 
         public bool Pour()
         {

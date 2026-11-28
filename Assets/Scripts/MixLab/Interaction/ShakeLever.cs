@@ -4,25 +4,13 @@ using System.Collections;
 namespace MixLab
 {
     /// <summary>Palanca que agita la mezcla del vaso.</summary>
-    public class ShakeLever : MixInteractable
+    public class ShakeLever : MonoBehaviour
     {
         [SerializeField] MixGlass glass;
         [SerializeField] Transform handle;
 
         public void Setup(MixGlass g, Transform h) { glass = g; handle = h; }
 
-        public override string Prompt(MixInteractor hand)
-        {
-            if (hand.HoldingGlass || !glass.AtHome) return "Deja el vaso en la estación para agitar";
-            if (glass.Busy) return null;
-            if (glass.Count < 2) return "Agitar: necesitas al menos 2 ingredientes";
-            if (glass.Shaken) return "La mezcla ya está agitada";
-            return "Agitar la mezcla";
-        }
-
-        public override bool CanInteract(MixInteractor hand) => !hand.HoldingGlass && glass.CanShake;
-
-        public override void Interact(MixInteractor hand) => Pull();
 
         public void Pull()
         {

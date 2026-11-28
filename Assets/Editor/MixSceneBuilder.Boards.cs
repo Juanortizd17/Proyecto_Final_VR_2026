@@ -57,7 +57,7 @@ namespace MixLab.EditorTools
             var kos = SB.Label(game, "Knockouts", "DESMAYOS\n<b>0/3</b>", 44, TextAnchor.MiddleCenter, new Color(1f, 0.5f, 0.45f), new Vector2(1400, 255), new Vector2(1660, 490), absolute: true);
             score.lineSpacing = kos.lineSpacing = 0.85f;
             var alert = Fit(SB.Label(game, "Alert", "", 64, TextAnchor.MiddleCenter, new Color(1f, 0.78f, 0.2f), new Vector2(40, 85), new Vector2(1660, 240), absolute: true), 48, 64);
-            SB.Label(game, "Footer", "Vierte · Agita · Sirve     ·     El lavaplatos vacía el vaso     ·     3 desmayos suspenden el turno", 36, TextAnchor.MiddleCenter, Muted,
+            SB.Label(game, "Footer", "Vierte · Agita · Sirve     ·     Voltear el vaso lo vacía     ·     3 desmayos suspenden el turno", 36, TextAnchor.MiddleCenter, Muted,
                 new Vector2(40, 20), new Vector2(1660, 75), absolute: true);
 
             var results = SB.Child(canvas.transform, "ResultsPanel");
@@ -109,7 +109,7 @@ namespace MixLab.EditorTools
             var tutorial = canvas.gameObject.AddComponent<MixTutorial>();
             var start = SB.MakeButton(canvas.transform, "StartButton", "INICIAR TURNO", new Vector2(225, 115), new Vector2(925, 265), new Color(0.1f, 0.6f, 0.3f), tutorial.StartShift, 62);
             var skip = SB.MakeButton(canvas.transform, "SkipButton", "Saltar tutorial", new Vector2(40, 25), new Vector2(420, 100), new Color(0.25f, 0.22f, 0.36f), tutorial.Skip, 36);
-            tutorial.Setup(instr, progress, start.gameObject, skip.gameObject, glass, uiAudio, SB.Clip("select"), true);
+            tutorial.Setup(instr, progress, start.gameObject, skip.gameObject, glass, uiAudio, SB.Clip("select"));
             EditorUtility.SetDirty(tutorial);
         }
 
@@ -164,15 +164,13 @@ namespace MixLab.EditorTools
             }
             var music = Row(options, "Music", "Volumen de la música", 680, menu.MusicDown, menu.MusicUp);
             var master = Row(options, "Master", "Volumen general", 560, menu.MasterDown, menu.MasterUp);
-            var sensRow = SB.Child(options, "SensRow");
-            var sens = Row(sensRow, "Sens", "Sensibilidad del mouse", 440, menu.SensDown, menu.SensUp);
             var reset = SB.MakeButton(options, "Reset", "BORRAR PROGRESO", B(285), E(285), red, menu.ResetProgress, 40);
             SB.Label(options, "ResetHint", "Borra el récord, el libro de reacciones y el historial", 26, TextAnchor.MiddleCenter, Muted,
                 new Vector2(20, 240), new Vector2(1480, 280), absolute: true);
             SB.MakeButton(options, "Back", "VOLVER", B(60), E(60), blue, menu.Back, 48);
 
-            menu.Setup(main.gameObject, howTo.gameObject, options.gameObject, stats, howToText, music, master, sens,
-                sensRow.gameObject, reset.GetComponentInChildren<Text>());
+            menu.Setup(main.gameObject, howTo.gameObject, options.gameObject, stats, howToText, music, master,
+                reset.GetComponentInChildren<Text>());
             howTo.gameObject.SetActive(false);
             options.gameObject.SetActive(false);
             EditorUtility.SetDirty(menu);

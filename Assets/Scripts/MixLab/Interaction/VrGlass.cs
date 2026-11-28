@@ -83,7 +83,7 @@ namespace MixLab
             // Mientras el cliente lo tiene o el vaso estalla, la mano no puede sujetarlo.
             bool serving = MixGameManager.Instance && MixGameManager.Instance.Busy;
             bool allowed = !glass.Busy && !glass.Shattered && !serving;
-            if (grab && grab.enabled != allowed && MixVrRig.Active) grab.enabled = allowed;
+            if (grab && grab.enabled != allowed) grab.enabled = allowed;
             if (!HeldByHand) return;
 
             if (Vector3.Dot(transform.up, Vector3.down) > spillDot && glass.Count > 0) glass.Empty();

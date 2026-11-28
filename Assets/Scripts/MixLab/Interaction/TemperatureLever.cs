@@ -8,7 +8,7 @@ namespace MixLab
     /// Palanca de temperatura de la estación: Frío / Ambiente / Caliente.
     /// Algunas recetas la exigen y algunas reacciones dependen de ella.
     /// </summary>
-    public class TemperatureLever : MixInteractable
+    public class TemperatureLever : MonoBehaviour
     {
         [SerializeField] Transform handle;
         [SerializeField] Renderer indicator;
@@ -37,13 +37,9 @@ namespace MixLab
 
         public string CurrentName => Name(Current);
 
-        public override string Prompt(MixInteractor hand)
-        {
-            var next = Next(Current);
-            return $"Temperatura: {CurrentName} → {Name(next)}";
-        }
+        /// <summary>Pasa a la siguiente posición: Ambiente → Caliente → Frío.</summary>
+        public void Cycle() => Set(Next(Current));
 
-        public override void Interact(MixInteractor hand) => Set(Next(Current));
 
         static Temperature Next(Temperature t) =>
             t == Temperature.Ambiente ? Temperature.Caliente : t == Temperature.Caliente ? Temperature.Frio : Temperature.Ambiente;

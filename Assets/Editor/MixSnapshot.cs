@@ -92,7 +92,7 @@ namespace MixLab.EditorTools
         /// <summary>Configura PC, genera la escena y saca capturas.</summary>
         public static void BuildScene()
         {
-            ProjectSetup.ConfigureDesktop();
+            ProjectSetup.ConfigureQuest();
             MixSceneBuilder.Build();
             MixSnapshot.Capture();
         }
@@ -100,7 +100,7 @@ namespace MixLab.EditorTools
         /// <summary>Todo lo anterior y además compila el .exe de Windows.</summary>
         public static void BuildAll()
         {
-            ProjectSetup.ConfigureDesktop();
+            ProjectSetup.ConfigureQuest();
             MixSceneBuilder.Build();
             BuildQuest.BuildWindows();
         }

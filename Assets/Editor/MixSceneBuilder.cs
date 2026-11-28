@@ -6,7 +6,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 using SB = MixLab.EditorTools.BuildKit;
@@ -74,14 +73,13 @@ namespace MixLab.EditorTools
             var managers = new GameObject("--- JUEGO ---");
             var lights = BuildRoom();
 
-            // Jugador (la cámara debe existir antes de crear los tableros)
-            var player = BuildPlayer(out var hand, out var holdPoint, out var handAudio);
-            var es = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            // Jugador: XR Origin (la cámara debe existir antes de crear los tableros)
+            var rig = BuildPlayerRig(managers.transform, out var rigCam);
+            var es = new GameObject("EventSystem", typeof(EventSystem), typeof(UnityEngine.XR.Interaction.Toolkit.UI.XRUIInputModule));
             es.transform.SetParent(managers.transform);
 
             BuildCounter();
             var glass = BuildStation(out var lever);
-            hand.Setup(holdPoint, glass, lever, handAudio, SB.Clip("select"), SB.Clip("click"));
             BuildShelf(ing, glass);
             var customer = BuildCustomer();
             BuildPatrons();
@@ -108,9 +106,7 @@ namespace MixLab.EditorTools
             BuildHistory();
             BuildMainMenu();
 
-            var hud = new GameObject("DesktopHUD"); hud.AddComponent<DesktopHud>(); hud.transform.SetParent(managers.transform);
-            BuildVr(managers.transform, player, hud, es.GetComponent<EventSystem>(), glass, lever);
-            new GameObject("MixAutoDemo (solo con -autodemo)").AddComponent<MixAutoDemo>().transform.SetParent(managers.transform);
+            BuildHandInteractions(managers.transform, rig, rigCam, glass, lever);
 
             EditorUtility.SetDirty(gm); EditorUtility.SetDirty(board);
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -120,41 +116,6 @@ namespace MixLab.EditorTools
             Debug.Log($"[MixSceneBuilder] Escena generada: {ScenePath} ({ing.Count} ingredientes, {recipes.Length} recetas, {reactions.Length} reacciones)");
         }
 
-        // =====================================================================
-        // Jugador
-        // =====================================================================
-
-        static GameObject BuildPlayer(out MixInteractor hand, out Transform holdPoint, out AudioSource handAudio)
-        {
-            var player = new GameObject("Player (PC)");
-            player.layer = 2;
-            player.transform.SetPositionAndRotation(PlayerStart, Quaternion.identity);
-            var cc = player.AddComponent<CharacterController>();
-            cc.height = 1.8f; cc.radius = 0.28f; cc.center = new Vector3(0f, 0.9f, 0f);
-            cc.stepOffset = 0.25f; cc.slopeLimit = 45f; cc.skinWidth = 0.03f; cc.minMoveDistance = 0f;
-
-            var camGo = new GameObject("PlayerCamera", typeof(Camera), typeof(AudioListener));
-            camGo.tag = "MainCamera";
-            camGo.transform.SetParent(player.transform, false);
-            camGo.transform.localPosition = new Vector3(0f, 1.65f, 0f);
-            var cam = camGo.GetComponent<Camera>();
-            cam.fieldOfView = 72f; cam.nearClipPlane = 0.03f; cam.farClipPlane = 40f;
-            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.05f, 0.04f, 0.09f);
-            SB.rigCamera = cam;
-
-            holdPoint = new GameObject("GlassHold").transform;
-            holdPoint.SetParent(camGo.transform, false);
-            holdPoint.localPosition = new Vector3(0.27f, -0.3f, 0.62f);
-
-            var steps = SB.AddAudio(player, 0f);
-            var footsteps = AssetDatabase.FindAssets("footstep_wood t:AudioClip", new[] { "Assets/ThirdParty/Kenney/Audio" })
-                .Select(g => AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
-            player.AddComponent<DesktopPlayer>().Setup(camGo.transform, steps, footsteps);
-
-            handAudio = SB.AddAudio(camGo, 0f);
-            hand = camGo.AddComponent<MixInteractor>();
-            return player;
-        }
 
         // =====================================================================
         // Barra y estación
@@ -195,7 +156,6 @@ namespace MixLab.EditorTools
             // Base del vaso
             var pad = SB.Prim(PrimitiveType.Cylinder, "StationPad", root, new Vector3(0f, Top + 0.004f, 0.72f), new Vector3(0.2f, 0.004f, 0.2f), dark, false);
             var padCol = pad.AddComponent<BoxCollider>(); padCol.size = new Vector3(1f, 4f, 1f);
-            pad.AddComponent<StationPad>();
             SB.Prim(PrimitiveType.Cylinder, "PadRing", root, new Vector3(0f, Top + 0.002f, 0.72f), new Vector3(0.23f, 0.002f, 0.23f), teal, false);
 
             // Vaso
@@ -277,8 +237,7 @@ namespace MixLab.EditorTools
             L(PrimitiveType.Cylinder, "Spout", sinkGo.transform, new Vector3(0f, 0.19f, 0.09f), new Vector3(0.022f, 0.05f, 0.022f), metal)
                 .transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             var sinkCol = sinkGo.AddComponent<BoxCollider>(); sinkCol.center = new Vector3(0f, 0.1f, 0.02f); sinkCol.size = new Vector3(0.38f, 0.22f, 0.36f);
-            sinkGo.AddComponent<SinkSpot>().Setup(glass);
-            var sinkLabel = SmallSign("SinkLabel", new Vector3(2.2f, Top + 0.035f, 0.6f), "<b>LAVAPLATOS</b>\nvaciar vaso", new Vector2(300, 120), 30);
+            var sinkLabel = SmallSign("SinkLabel", new Vector3(2.2f, Top + 0.035f, 0.6f), "<b>LAVAPLATOS</b>\nvoltea el vaso", new Vector2(300, 120), 30);
             sinkLabel.transform.parent.SetParent(sinkGo.transform, true);
             return glass;
         }
@@ -595,13 +554,11 @@ namespace MixLab.EditorTools
             // Posavasos (destino para servir)
             var coaster = SB.Prim(PrimitiveType.Cylinder, "Coaster", null, new Vector3(0f, Top + 0.004f, 1.02f), new Vector3(0.14f, 0.004f, 0.14f), SB.Mat("CounterBody", new Color(0.1f, 0.24f, 0.28f)), false);
             var cc = coaster.AddComponent<BoxCollider>(); cc.size = new Vector3(1f, 6f, 1f);
-            coaster.AddComponent<ServeSpot>();
             var coasterPoint = Group("CoasterPoint", coaster.transform, Vector3.zero);
             coasterPoint.position = new Vector3(0f, Top + 0.012f, 1.02f);
 
             var bodyCol = root.AddComponent<CapsuleCollider>();
             bodyCol.center = new Vector3(0f, 1.25f, 0f); bodyCol.height = 1.1f; bodyCol.radius = 0.27f;
-            root.AddComponent<ServeSpot>();
 
             // Globo de diálogo
             var bubble = SB.MakeCanvas("SpeechBubble", new Vector3(0.7f, 1.6f, SeatZ - 0.12f), Quaternion.Euler(0f, 14f, 0f), new Vector2(600, 215), 0.001f);

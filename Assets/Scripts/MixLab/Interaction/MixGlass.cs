@@ -10,7 +10,7 @@ namespace MixLab
     /// Vaso mezclador: guarda hasta 4 ingredientes, se agita y se sirve.
     /// El líquido se ve por capas (una por ingrediente) y se mezcla en un solo color al agitar.
     /// </summary>
-    public class MixGlass : MixInteractable
+    public class MixGlass : MonoBehaviour
     {
         public const int Capacity = 4;
 
@@ -296,16 +296,5 @@ namespace MixLab
 
         void Play(AudioClip clip) { if (sfx && clip) sfx.PlayOneShot(clip, 0.8f); }
 
-        // ---------- Interacción ----------
-
-        public override string Prompt(MixInteractor hand)
-        {
-            if (hand.HoldingGlass || Busy || !AtHome) return null;
-            return Count == 0 ? "Vaso vacío: vierte ingredientes del estante" : "Agarrar el vaso";
-        }
-
-        public override bool CanInteract(MixInteractor hand) => Count > 0 && !Busy && AtHome;
-
-        public override void Interact(MixInteractor hand) => hand.TakeGlass();
     }
 }

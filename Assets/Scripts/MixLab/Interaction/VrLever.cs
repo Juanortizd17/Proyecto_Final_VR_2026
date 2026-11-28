@@ -92,7 +92,7 @@ namespace MixLab
             // Toque corto: funciona como un botón.
             bool tap = maxMove < 0.02f && Time.time - grabTime < 0.8f;
             if (!tap) return;
-            if (temperature) temperature.Interact(null);
+            if (temperature) temperature.Cycle();
             else if (shake && !pulled) shake.Pull();
         }
 

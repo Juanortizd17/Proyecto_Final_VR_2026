@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Guía de cambios rápidos — Laboratorio de Mezclas</title>
+<title>Guía de cambios rápidos — Laboratorio de Mezclas (VR)</title>
 <style>
   @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
   :root { --ink:#1b1530; --muted:#5d5878; --copper:#c8701e; --teal:#1f9e90; --soft:#f4f2f9; --line:#ddd8ea; --red:#c8363b; --green:#1f8f55; }
@@ -81,7 +81,7 @@
   <div><span>10</span>Público y ambiente</div>
   <div><span>11</span>Textos del juego</div>
   <div><span>12</span>Música</div>
-  <div><span>13</span>Controles de VR y PC</div>
+  <div><span>13</span>Controles</div>
   <div><span>14</span>Después de cambiar: probar y compilar</div>
   <div><span>15</span>Errores comunes</div>
   <div><span>16</span>Hoja de memoria</div>
@@ -101,7 +101,7 @@
       <td>Ingredientes, bebidas (recetas) y reacciones: nombres, frases, colores, puntos.</td>
       <td>Editando las líneas <code>Add(...)</code>. Una línea = un ingrediente, una bebida o una reacción.</td>
       <td><b>Tools › Mix Lab › Build Scene</b> y luego Play.</td></tr>
-  <tr><td><b>C. Scripts</b><br><code>Assets/Scripts/MixLab/...</code></td>
+  <tr><td><b>C. Scripts</b><br><code>Assets/Scripts/MixLab</code></td>
       <td>Clientes, textos de pantallas, reglas químicas, controles.</td>
       <td>Editando el texto o el número en el script que indica esta guía.</td>
       <td>Play (y <b>Build Scene</b> si es algo de la escena: clientes, letreros, estante).</td></tr>
@@ -136,7 +136,6 @@ el siguiente Build Scene los vuelve a escribir desde <code>ContenidoDelJuego.cs<
   <tr><td>Avisos de eventos (hora pico, apagón)</td><td><code>MixGameManager.cs</code> › <code>EventLoop</code></td></tr>
   <tr><td>Letreros de neón del bar</td><td><code>MixSceneBuilder.Ambience.cs</code></td></tr>
   <tr><td>Controles VR (verter, agitar, palancas)</td><td><code>VrPourable.cs</code> (y <code>VrGlass.cs</code>, <code>VrLever.cs</code>)</td></tr>
-  <tr><td>Movimiento en PC</td><td><code>DesktopPlayer.cs</code></td></tr>
   <tr><td>Calidad gráfica</td><td><code>QualityGovernor.cs</code></td></tr>
   <tr><td>Carpeta de canciones</td><td><code>Assets/StreamingAssets/Musica</code></td></tr>
 </table>
@@ -164,12 +163,11 @@ el siguiente Build Scene los vuelve a escribir desde <code>ContenidoDelJuego.cs<
   <tr><td>Agregar o cambiar un cliente</td><td>C · Customer.cs</td><td>Una línea <code>new Look(...)</code> (cap. 9)</td></tr>
   <tr><td>Cambiar el nombre del primer cliente (Ramiro)</td><td>C · Customer.cs</td><td>La primera línea de <code>Looks</code> (y <code>Setup("Ramiro"…)</code> en MixSceneBuilder.cs)</td></tr>
   <tr><td>Más o menos gente en el bar</td><td>C · QualityGovernor.cs</td><td><code>crowdPerTier</code> (cap. 10)</td></tr>
-  <tr><td>Cambiar textos del entrenamiento</td><td>C · MixTutorial.cs</td><td><code>DesktopSteps</code> (PC) y <code>VrSteps</code> (VR)</td></tr>
+  <tr><td>Cambiar textos del entrenamiento</td><td>C · MixTutorial.cs</td><td><code>VrSteps</code></td></tr>
   <tr><td>Cambiar textos del menú o "Cómo jugar"</td><td>C · Boards.cs / MainMenu.cs</td><td>Etiquetas de botones / <code>HowToPc</code>, <code>HowToVr</code></td></tr>
   <tr><td>Cambiar un letrero del bar</td><td>C · Ambience.cs</td><td>El texto dentro de <code>NeonSign(...)</code></td></tr>
   <tr><td>Poner otras canciones</td><td>Carpeta Musica</td><td>Copiar mp3 en la carpeta del género (cap. 12)</td></tr>
   <tr><td>Que sea más fácil verter o agitar en VR</td><td>C · VrPourable / VrGlass</td><td><code>pourAngle</code>, <code>shakesNeeded</code>… (cap. 13)</td></tr>
-  <tr><td>Que el jugador camine más rápido en PC</td><td>C · DesktopPlayer.cs</td><td><code>walkSpeed</code>, <code>sprintSpeed</code></td></tr>
 </table>
 
 <!-- ================= 4 ================= -->
@@ -294,7 +292,7 @@ Se pueden combinar y usar números mayores: <code>new MixProps { alcohol = 2, fr
 <p>Después: <b>Build Scene</b> y Play.</p>
 
 <div class="box copper"><b class="t">Agregar una reacción nueva</b>
-Es el cambio más largo (3 pasos): (1) agregar su nombre a la lista <code>ReactionId</code> en <code>Scripts/MixLab/Comun/Data/MixEnums.cs</code>;
+Es el cambio más largo (3 pasos): (1) agregar su nombre a la lista <code>ReactionId</code> en <code>Scripts/MixLab/Data/MixEnums.cs</code>;
 (2) agregar su línea <code>Add(ReactionId.Nueva, …)</code> en las reacciones; (3) agregar en <code>ReactionRules.Evaluate</code> la condición que la provoca
 (cap. 8). Los síntomas visuales usarán la cara y el color de piel definidos; si se quiere una animación propia, va en <code>Customer.cs</code>.</div>
 
@@ -358,7 +356,7 @@ new Look("Profe", Rgb(0.9f, 0.72f, 0.6f), Rgb(0.3f, 0.3f, 0.35f), Rgb(0.1f, 0.1f
 <h1><span class="n">10</span>Público y ambiente</h1>
 <h2>Cuánta gente hay</h2>
 <p><b>Cambiar › Calidad gráfica</b> abre <code>QualityGovernor.cs</code>:</p>
-<pre>int[] crowdPerTier = { 999, 16, 8 };    // personajes de fondo en PC Alto, Medio y VR
+<pre>int[] crowdPerTier = { 999, 16, 8 };    // personajes de fondo según el nivel de calidad (Alto, Medio, Visor)
 int[] extraLightsPerTier = { 999, 4, 2 };</pre>
 <p>En el Quest se usa otra línea más abajo (<code>ConfigureForHeadset</code>): <code>crowdPerTier = new[] { 8, 8, 6 };</code>.
 Subir esos números pone más gente; bajarlos, menos (más fluido en el visor).</p>
@@ -374,7 +372,7 @@ Después: <b>Build Scene</b>.</p>
 <h1><span class="n">11</span>Textos del juego</h1>
 <table>
   <tr><th>Texto</th><th>Archivo</th><th>Dónde exactamente</th></tr>
-  <tr><td>Pasos del entrenamiento</td><td><code>MixTutorial.cs</code></td><td><code>DesktopSteps</code> (PC) y <code>VrSteps</code> (VR), un texto por paso</td></tr>
+  <tr><td>Pasos del entrenamiento</td><td><code>MixTutorial.cs</code></td><td><code>VrSteps</code>, un texto por paso</td></tr>
   <tr><td>Reglas que se muestran durante el turno</td><td><code>MixTutorial.cs</code></td><td>"REGLAS DEL TURNO"</td></tr>
   <tr><td>Botones del menú inicial</td><td><code>MixSceneBuilder.Boards.cs</code></td><td><code>BuildMainMenu</code>: "JUGAR", "OPCIONES"… (Build Scene)</td></tr>
   <tr><td>"Cómo jugar"</td><td><code>MainMenu.cs</code></td><td><code>HowToPc</code> y <code>HowToVr</code></td></tr>
@@ -382,7 +380,6 @@ Después: <b>Build Scene</b>.</p>
   <tr><td>Saludo del cliente</td><td><code>MixGameManager.cs</code></td><td>"¡Hola! Soy …"</td></tr>
   <tr><td>Avisos de hora pico y apagón</td><td><code>MixGameManager.cs</code></td><td><code>EventLoop</code></td></tr>
   <tr><td>Letrero del analizador</td><td><code>MixAnalyzer.cs</code></td><td>"MEZCLA ESTABLE", "INESTABLE", "TÓXICA"</td></tr>
-  <tr><td>Ayuda de controles en PC</td><td><code>MixInteractor.cs</code></td><td><code>HelpText</code></td></tr>
   <tr><td>Lo que dice el cliente en cada reacción</td><td><code>ContenidoDelJuego.cs</code></td><td>Reacciones, 4.º texto (Build Scene)</td></tr>
   <tr><td>Cómo pide cada bebida</td><td><code>ContenidoDelJuego.cs</code></td><td>Recetas, 3.er texto (Build Scene)</td></tr>
 </table>
@@ -401,7 +398,7 @@ Los textos van siempre entre comillas <code>"…"</code>.</div>
 </ul>
 
 <!-- ================= 13 ================= -->
-<h1><span class="n">13</span>Controles de VR y PC</h1>
+<h1><span class="n">13</span>Controles</h1>
 <table>
   <tr><th>Si piden…</th><th>Archivo</th><th>Valor</th></tr>
   <tr><td>Verter con menos inclinación</td><td><code>VrPourable.cs</code></td><td><code>pourAngle = 100</code> (grados; menos = más fácil)</td></tr>
@@ -410,7 +407,6 @@ Los textos van siempre entre comillas <code>"…"</code>.</div>
   <tr><td>Agitar con menos sacudidas</td><td><code>VrGlass.cs</code></td><td><code>shakesNeeded = 5</code>, <code>shakeSpeed = 0.8</code></td></tr>
   <tr><td>Palanca de temperatura más sensible</td><td><code>VrLever.cs</code></td><td><code>sideStep = 0.04</code> (metros)</td></tr>
   <tr><td>Altura de la vista al jugar sentado</td><td><code>MixVrRig.cs</code></td><td><code>SeatedEyeHeight = 1.6</code></td></tr>
-  <tr><td>Caminar más rápido en PC</td><td><code>DesktopPlayer.cs</code></td><td><code>walkSpeed = 2.4</code>, <code>sprintSpeed = 4.0</code></td></tr>
   <tr><td>Capacidad del vaso</td><td><code>MixGlass.cs</code></td><td><code>Capacity = 4</code> (si se sube, el vaso muestra solo 4 capas)</td></tr>
 </table>
 <p class="muted">Ojo: los valores marcados con <code>[SerializeField]</code> quedan guardados en la escena; después de cambiarlos en el código, haz <b>Build Scene</b> para que se apliquen.</p>
@@ -421,7 +417,7 @@ Los textos van siempre entre comillas <code>"…"</code>.</div>
   <li><b>Probar en Unity</b>: abrir <code>Assets/Scenes/MixLab.unity</code> y darle <b>Play</b>.</li>
   <li><b>Si hay errores</b>: aparecen en rojo en la ventana <b>Console</b> (abajo). Doble clic en el error lleva a la línea.</li>
   <li><b>Pruebas automáticas</b>: <b>Window › General › Test Runner › PlayMode › Run All</b>. Si todo sale en verde, nada se rompió.</li>
-  <li><b>Compilar para PC</b>: <b>Tools › Laboratorio de Mezclas › Build Windows App</b> → <code>Builds/Windows/LaboratorioMezclas.exe</code>.</li>
+  <li><b>Compilar para jugar desde el PC con Quest Link</b>: <b>Tools › Laboratorio de Mezclas › Build Windows App</b> → <code>Builds/Windows/LaboratorioMezclas.exe</code> (abre directo en las gafas).</li>
   <li><b>Compilar para Quest</b>: <b>Tools › Laboratorio de Mezclas › Switch Platform to Meta Quest (Android)</b> y luego <b>Build Quest APK</b> → <code>Builds/LaboratorioMezclas.apk</code>. (Para volver a PC: <b>Switch Platform to Windows</b>.)</li>
 </ol>
 <div class="box"><b class="t">Orden recomendado en clase</b>Cambiar → (Build Scene si es contenido) → Play → mostrar. Compilar el .exe o el APK solo si hay que entregarlo.</div>
@@ -452,7 +448,7 @@ Los textos van siempre entre comillas <code>"…"</code>.</div>
   <tr><td>La gente del bar</td><td>Cambiar › Calidad gráfica / Público y mesas</td><td>Build Scene + Play</td></tr>
   <tr><td>Un texto de pantalla</td><td>Cambiar › Textos del…</td><td>Play (Build Scene si es menú o letrero)</td></tr>
   <tr><td>Las canciones</td><td>Cambiar › Carpeta de canciones</td><td>Play (recompilar APK para el Quest)</td></tr>
-  <tr><td>Los controles</td><td>Cambiar › Controles VR / Movimiento en PC</td><td>Build Scene + Play</td></tr>
+  <tr><td>Los controles</td><td>Cambiar › Controles VR</td><td>Build Scene + Play</td></tr>
 </table>
 <div class="say">"El juego está pensado para cambiarse rápido: los números están en un archivo de ajustes que se edita en el Inspector,
 el contenido (ingredientes, bebidas y reacciones) en un solo archivo con una línea por elemento, y hay un menú en Unity que abre cada cosa en su línea."</div>

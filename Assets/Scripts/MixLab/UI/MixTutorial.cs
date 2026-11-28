@@ -16,7 +16,6 @@ namespace MixLab
         [SerializeField] MixGlass glass;
         [SerializeField] AudioSource sfx;
         [SerializeField] AudioClip stepClip;
-        [SerializeField] bool desktopMode = true;
         [SerializeField] float moveDistance = 0.35f;
 
         int step;
@@ -25,16 +24,7 @@ namespace MixLab
         float startTime;
         MixGameManager gm;
 
-        static readonly string[] DesktopSteps =
-        {
-            "PASO 1 · MOVERSE\nCamina con <b>W A S D</b> y mira con el <b>mouse</b>.",
-            "PASO 2 · VERTER\nApunta a un ingrediente del estante y haz <b>CLIC IZQUIERDO</b>.\nVierte <b>dos</b> ingredientes en el vaso.",
-            "PASO 3 · AGITAR\nApunta a la palanca <b>AGITAR</b> y haz <b>CLIC IZQUIERDO</b>.",
-            "PASO 4 · SERVIR\nHaz clic en el <b>vaso</b> para agarrarlo.\nLuego apunta al cliente y haz clic para servirle.",
-            "¡LISTO PARA TRABAJAR!\nPrepara lo que pida el cliente antes de que pierda la paciencia.\nApunta a <b>INICIAR TURNO</b> y haz clic."
-        };
-
-        static readonly string[] VrSteps =
+        static readonly string[] VrSteps =   // un texto por paso del entrenamiento
         {
             "PASO 1 · MOVERSE\nJoystick <b>izquierdo</b>: caminar  ·  <b>derecho</b>: girar.\nTambién puedes dar un paso real.",
             "PASO 2 · AGARRAR Y VERTER\nAcerca la mano a una botella y aprieta el botón lateral (<b>GRIP</b>).\n<b>Inclínala sobre el vaso</b> para verter. Vierte <b>dos</b> ingredientes.",
@@ -43,22 +33,14 @@ namespace MixLab
             "¡LISTO PARA TRABAJAR!\nPrepara lo que pida el cliente antes de que pierda la paciencia.\nApunta con el rayo a <b>INICIAR TURNO</b> y aprieta el <b>gatillo</b>."
         };
 
-        string[] Steps => desktopMode ? DesktopSteps : VrSteps;
+        static string[] Steps => VrSteps;
         public int CurrentStep => step;
-        public bool DesktopMode => desktopMode;
-
-        /// <summary>Cambia los textos del entrenamiento entre PC y VR (lo llama MixVrRig).</summary>
-        public void SetDesktopMode(bool desktop)
-        {
-            desktopMode = desktop;
-            if (gm != null && gm.State != MixState.Onboarding) OnState(gm.State); else Show();
-        }
 
         public void Setup(Text instruction, Text progress, GameObject start, GameObject skip, MixGlass g,
-                          AudioSource source, AudioClip clip, bool desktop)
+                          AudioSource source, AudioClip clip)
         {
             instructionText = instruction; progressText = progress; startButton = start; skipButton = skip;
-            glass = g; sfx = source; stepClip = clip; desktopMode = desktop;
+            glass = g; sfx = source; stepClip = clip;
         }
 
         void Start()
@@ -83,7 +65,7 @@ namespace MixLab
                 "Pedido perfecto: +100 y bono por rapidez\n" +
                 "Mezcla equivocada: el cliente reacciona\n" +
                 "3 desmayos y se suspende el turno\n" +
-                (desktopMode ? "El lavaplatos vacía el vaso" : "Voltear el vaso lo vacía");
+                "Voltear el vaso lo vacía";
         }
 
         void OnGlassChanged()

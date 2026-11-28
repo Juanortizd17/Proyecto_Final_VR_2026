@@ -34,26 +34,6 @@ namespace MixLab.EditorTools
             Debug.Log("[Setup] Proyecto configurado para Meta Quest (Android/OpenXR) y PC (OpenXR).");
         }
 
-        /// <summary>
-        /// Modo PC puro: las gafas no se inicializan al abrir la app (OpenXR queda configurado
-        /// pero apagado en Windows). Para volver a VR: Configure for Meta Quest.
-        /// </summary>
-        [MenuItem("Tools/Laboratorio de Mezclas/Configure for PC (sin gafas)")]
-        public static void ConfigureDesktop()
-        {
-            PlayerSettings.companyName = "UAO Immersive Solutions";
-            PlayerSettings.productName = "Laboratorio de Mezclas";
-            PlayerSettings.colorSpace = ColorSpace.Linear;
-            PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
-            ConfigureXRManagement(BuildTargetGroup.Standalone);
-            if (EditorBuildSettings.TryGetConfigObject(XRGeneralSettings.k_SettingsKey, out XRGeneralSettingsPerBuildTarget perTarget))
-            {
-                var s = perTarget.SettingsForBuildTarget(BuildTargetGroup.Standalone);
-                if (s != null) { s.InitManagerOnStart = false; EditorUtility.SetDirty(s); }
-            }
-            AssetDatabase.SaveAssets();
-            Debug.Log("[Setup] Modo PC: XR desactivado al iniciar en Windows.");
-        }
 
         static void ConfigurePlayer()
         {

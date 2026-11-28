@@ -20,7 +20,6 @@ namespace MixLab.Tests
     {
         MixGameManager gm;
         MixGlass glass;
-        MixVrRig rig;
 
         [UnitySetUp]
         public IEnumerator LoadScene()
@@ -33,9 +32,7 @@ namespace MixLab.Tests
             yield return null;
             gm = MixGameManager.Instance;
             glass = Object.FindFirstObjectByType<MixGlass>();
-            rig = Object.FindFirstObjectByType<MixVrRig>();
-            Assert.IsNotNull(rig, "La escena trae el MixVrRig");
-            rig.EnableVr();
+            Assert.IsNotNull(Object.FindFirstObjectByType<PlayerRig>(), "La escena trae el jugador (XR Origin)");
             yield return null;
             Time.timeScale = 2f;
         }
@@ -60,17 +57,14 @@ namespace MixLab.Tests
         }
 
         [Test]
-        public void Vr_ModeTurnsOnRigAndInteractables()
+        public void Vr_RigAndInteractablesAreReady()
         {
-            Assert.IsTrue(MixVrRig.Active);
-            Assert.IsNull(Object.FindFirstObjectByType<DesktopPlayer>(), "El jugador de PC se apaga");
             Assert.IsNotNull(GameObject.Find("XR Origin (XR Rig)"), "El XR Origin queda activo");
             var grabs = Object.FindObjectsByType<XRGrabInteractable>(FindObjectsSortMode.None);
             Assert.AreEqual(Object.FindObjectsByType<Bottle>(FindObjectsSortMode.None).Length + 1, grabs.Count(g => g.enabled), "Cada ingrediente y el vaso se pueden agarrar");
             Assert.AreEqual(2, Object.FindObjectsByType<XRSimpleInteractable>(FindObjectsSortMode.None).Count(s => s.enabled), "2 palancas");
             Assert.IsTrue(Object.FindFirstObjectByType<CoasterSocket>().enabled, "Socket del posavasos activo");
             var tutorial = Object.FindFirstObjectByType<MixTutorial>();
-            Assert.IsFalse(tutorial.DesktopMode);
             StringAssert.Contains("Joystick", tutorial.GetComponentsInChildren<Text>().First(t => t.name == "Instruction").text);
         }
 

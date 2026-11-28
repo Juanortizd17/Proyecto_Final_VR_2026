@@ -80,8 +80,6 @@ namespace MixLab.Tests
             Time.timeScale = 3f;
             var gm = MixGameManager.Instance;
             var glass = Object.FindFirstObjectByType<MixGlass>();
-            var rig = Object.FindFirstObjectByType<MixVrRig>();
-            rig.EnableVr();
             yield return null;
             Assert.IsFalse(MainMenu.IsOpen, "En pruebas el menú no bloquea");
             var vg = glass.GetComponent<VrGlass>();
