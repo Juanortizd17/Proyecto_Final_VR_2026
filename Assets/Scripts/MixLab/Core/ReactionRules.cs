@@ -29,7 +29,7 @@ namespace MixLab
             return a.SequenceEqual(b);
         }
 
-        // ---------- Mezclas inestables y cómo se estabilizan ----------
+        // Mezclas inestables y cómo se estabilizan
 
         /// <summary>Gas + efervescente: explota (en el vaso si se deja esperar, o en la cara del cliente).</summary>
         public static bool IsExplosive(MixProps p) => p.gas > 0 && p.fizz > 0;
@@ -63,7 +63,7 @@ namespace MixLab
             return MixClass.Estable;
         }
 
-        // ---------- Reacción del cliente ----------
+        // Reacción del cliente
 
         public static ReactionId Evaluate(IReadOnlyList<IngredientData> mix, Temperature temp, RecipeData order)
         {

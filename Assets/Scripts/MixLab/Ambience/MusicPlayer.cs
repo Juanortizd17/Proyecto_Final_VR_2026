@@ -107,9 +107,7 @@ namespace MixLab
             if (streamed) Destroy(streamed);
         }
 
-        // ---------------------------------------------------------------------
         // Biblioteca
-        // ---------------------------------------------------------------------
 
         void BuildLibrary()
         {
@@ -186,9 +184,7 @@ namespace MixLab
             return sb.ToString().Trim();
         }
 
-        // ---------------------------------------------------------------------
         // Controles
-        // ---------------------------------------------------------------------
 
         public void NextGenre(int dir)
         {
@@ -232,9 +228,7 @@ namespace MixLab
 
         void Say(string text) { message = text; messageUntil = Time.unscaledTime + 5f; OnChanged?.Invoke(); }
 
-        // ---------------------------------------------------------------------
         // Reproducción
-        // ---------------------------------------------------------------------
 
         void PlayCurrent(int attempts = 0)
         {

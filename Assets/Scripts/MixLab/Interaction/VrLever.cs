@@ -61,7 +61,7 @@ namespace MixLab
             if (hand != null) Drag(hand.position);
         }
 
-        // ---------- Lógica de arrastre (pública para las pruebas automáticas) ----------
+        // Lógica de arrastre (pública para las pruebas automáticas)
 
         public void BeginDrag(Vector3 handPos)
         {

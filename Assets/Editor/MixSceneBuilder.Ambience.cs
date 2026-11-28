@@ -32,9 +32,7 @@ namespace MixLab.EditorTools
         static Transform[] eqBars;
         static readonly List<Renderer> pulseNeons = new List<Renderer>();
 
-        // =====================================================================
         // Sala
-        // =====================================================================
 
         static Light[] BuildRoom()
         {
@@ -142,9 +140,7 @@ namespace MixLab.EditorTools
             return SB.Fit(kit, model, parent, new Vector3(b.center.x + dx, b.max.y, b.center.z + dz), size, yaw, allAxes: true);
         }
 
-        // ---------------------------------------------------------------------
         // Barra trasera: muebles, repisas iluminadas y botellas
-        // ---------------------------------------------------------------------
 
         static void BuildBackBar(Transform env, Material teal, Material pink, Material amber)
         {
@@ -188,9 +184,7 @@ namespace MixLab.EditorTools
             }
         }
 
-        // ---------------------------------------------------------------------
         // Pista de baile, cabina del DJ y luces de discoteca
-        // ---------------------------------------------------------------------
 
         static void BuildDanceZone(Transform env, List<Light> lights, Material teal, Material pink, Material amber, Material violet)
         {
@@ -289,9 +283,7 @@ namespace MixLab.EditorTools
             eqBars = bars.ToArray();
         }
 
-        // ---------------------------------------------------------------------
         // Letreros de neón y pantallas colgantes
-        // ---------------------------------------------------------------------
 
         static void BuildSigns(Transform env)
         {
@@ -357,9 +349,7 @@ namespace MixLab.EditorTools
             }
         }
 
-        // =====================================================================
         // Música y director de luces
-        // =====================================================================
 
         static void BuildDisco(GameObject managers)
         {

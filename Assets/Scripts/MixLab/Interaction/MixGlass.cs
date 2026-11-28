@@ -58,7 +58,7 @@ namespace MixLab
             HomePosition = transform.position; HomeRotation = transform.rotation; homeSet = true;
         }
 
-        // ---------- Contenido ----------
+        // Contenido
 
         public bool Add(IngredientData ingredient)
         {
@@ -145,7 +145,7 @@ namespace MixLab
             }
         }
 
-        // ---------- Movimiento ----------
+        // Movimiento
 
         /// <summary>En la mano o viajando: sin colisiones (no tapa la mira ni empuja nada).</summary>
         public void SetHeld(bool held)
@@ -196,7 +196,7 @@ namespace MixLab
             AtHome = true;
         }
 
-        // ---------- Mezcla inestable: tiembla y, si nadie la estabiliza, el vaso estalla ----------
+        // Mezcla inestable: tiembla y, si nadie la estabiliza, el vaso estalla
 
         [SerializeField] ParticleSystem burstFx;
         [SerializeField] Material shardMaterial;

@@ -42,9 +42,7 @@ namespace MixLab.EditorTools
 
         static Material particleMat;
 
-        // =====================================================================
         // Entrada
-        // =====================================================================
 
         [MenuItem("Tools/Mix Lab/Build Scene")]
         public static void Build()
@@ -117,9 +115,7 @@ namespace MixLab.EditorTools
         }
 
 
-        // =====================================================================
         // Barra y estación
-        // =====================================================================
 
         static void BuildCounter()
         {
@@ -251,9 +247,7 @@ namespace MixLab.EditorTools
             return SB.Label(c.transform, "Text", text, fontSize, TextAnchor.MiddleCenter, Ink, new Vector2(8, 6), new Vector2(-8, -6));
         }
 
-        // =====================================================================
         // Estante de ingredientes
-        // =====================================================================
 
         static void BuildShelf(Dictionary<string, IngredientData> ing, MixGlass glass)
         {
@@ -362,9 +356,7 @@ namespace MixLab.EditorTools
             if (pieces.HasValue) bottle.SetPieces(pieces.Value, pieceCount, verb);
         }
 
-        // =====================================================================
         // Cliente principal
-        // =====================================================================
 
         static GameObject L(PrimitiveType type, string name, Transform parent, Vector3 localPos, Vector3 scale, Material mat, float rotZ = 0f)
         {

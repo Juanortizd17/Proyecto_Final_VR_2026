@@ -65,7 +65,7 @@ namespace MixLab
             return true;
         }
 
-        // ---------- Líquidos ----------
+        // Líquidos
 
         IEnumerator PourRoutine()
         {
@@ -99,7 +99,7 @@ namespace MixLab
             anyPouring = false;
         }
 
-        // ---------- Piezas (hielo, rodajas, pastillas) ----------
+        // Piezas (hielo, rodajas, pastillas)
 
         IEnumerator PiecesRoutine()
         {
@@ -137,7 +137,7 @@ namespace MixLab
             if (last) glass.Add(ingredient);
         }
 
-        // ---------- Usado por la versión VR (VrPourable) ----------
+        // Volver al estante y lanzar piezas (lo usa VrPourable)
 
         /// <summary>Al soltarla en VR, la botella vuelve sola a su puesto del estante.</summary>
         public IEnumerator ReturnHome()

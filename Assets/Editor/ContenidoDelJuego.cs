@@ -7,9 +7,7 @@ using SB = MixLab.EditorTools.BuildKit;
 
 namespace MixLab.EditorTools
 {
-    // =========================================================================================
     //  CONTENIDO DEL JUEGO: INGREDIENTES, BEBIDAS (RECETAS) Y REACCIONES
-    // -----------------------------------------------------------------------------------------
     //  Aquí está TODO lo que el jugador mezcla, lo que piden los clientes y cómo reaccionan.
     //  Cada línea "Add(...)" es un ingrediente, una bebida o una reacción.
     //
@@ -18,12 +16,9 @@ namespace MixLab.EditorTools
     //
     //  Las REGLAS que deciden qué reacción ocurre están en Scripts/MixLab/Comun/Core/ReactionRules.cs
     //  Los números del juego (tiempo, puntos, eventos) están en Assets/Resources/AjustesDelJuego.
-    // =========================================================================================
     public static partial class MixSceneBuilder
     {
-        // =====================================================================
         // Datos (ScriptableObjects)
-        // =====================================================================
 
         static T Asset<T>(string path) where T : ScriptableObject
         {

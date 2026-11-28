@@ -132,7 +132,7 @@ namespace MixLab.EditorTools
             Vector2 B(float y) => new Vector2(450, y);
             Vector2 E(float y) => new Vector2(1050, y + 95);
 
-            // --- Principal ---
+            // Principal
             var main = SB.Child(canvas.transform, "MainPanel");
             SB.Label(main, "Title", "<b>LABORATORIO DE MEZCLAS</b>", 96, TextAnchor.MiddleCenter, Copper, new Vector2(20, 805), new Vector2(1480, 925), absolute: true);
             SB.Label(main, "Subtitle", "Un laboratorio de química detrás de la barra", 40, TextAnchor.MiddleCenter, Muted, new Vector2(20, 745), new Vector2(1480, 805), absolute: true);
@@ -145,13 +145,13 @@ namespace MixLab.EditorTools
             SB.Label(main, "Credits", "UAO Immersive Solutions  ·  Fundamentos de Realidad Virtual 2026  ·  Modelos y sonidos: Kenney (CC0)  ·  Música original",
                 24, TextAnchor.MiddleCenter, Muted, new Vector2(20, 18), new Vector2(1480, 62), absolute: true);
 
-            // --- Cómo jugar ---
+            // Cómo jugar
             var howTo = SB.Child(canvas.transform, "HowToPanel");
             SB.Label(howTo, "Title", "<b>CÓMO JUGAR</b>", 70, TextAnchor.MiddleCenter, Copper, new Vector2(20, 830), new Vector2(1480, 930), absolute: true);
             var howToText = SB.Label(howTo, "Body", "", 36, TextAnchor.UpperLeft, Ink, new Vector2(80, 190), new Vector2(1420, 820), absolute: true);
             SB.MakeButton(howTo, "Back", "VOLVER", B(50), E(50), blue, menu.Back, 48);
 
-            // --- Opciones ---
+            // Opciones
             var options = SB.Child(canvas.transform, "OptionsPanel");
             SB.Label(options, "Title", "<b>OPCIONES</b>", 70, TextAnchor.MiddleCenter, Copper, new Vector2(20, 830), new Vector2(1480, 930), absolute: true);
             Text Row(Transform parent, string name, string label, float y, UnityEngine.Events.UnityAction down, UnityEngine.Events.UnityAction up)

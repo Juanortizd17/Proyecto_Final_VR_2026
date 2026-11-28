@@ -22,9 +22,7 @@ namespace MixLab.EditorTools
         internal static Font font;
         internal static Camera rigCamera;
 
-        // =====================================================================
         // Helpers de UI
-        // =====================================================================
 
         internal static Canvas MakeCanvas(string name, Vector3 pos, Quaternion rot, Vector2 sizePx, float scale)
         {
@@ -106,9 +104,7 @@ namespace MixLab.EditorTools
             return btn;
         }
 
-        // =====================================================================
         // Helpers de geometría / assets
-        // =====================================================================
 
 
         internal static GameObject Prim(PrimitiveType type, string name, Transform parent, Vector3 pos, Vector3 scale, Material mat,

@@ -32,9 +32,7 @@ namespace MixLab.EditorTools
         /// <summary>Público prescindible, ordenado por importancia (lo usa QualityGovernor para recortar).</summary>
         static readonly List<GameObject> optionalCrowd = new List<GameObject>();
 
-        // ---------------------------------------------------------------------
         // Zona de barra, salas de estar y mesas
-        // ---------------------------------------------------------------------
 
         static void BuildBarZone(Transform env)
         {
@@ -68,9 +66,7 @@ namespace MixLab.EditorTools
             }
         }
 
-        // ---------------------------------------------------------------------
         // Público
-        // ---------------------------------------------------------------------
 
         static void BuildPatrons()
         {

@@ -127,9 +127,7 @@ namespace MixLab
             }
         }
 
-        // =====================================================================
         // Turno
-        // =====================================================================
 
         public bool IsDiscovered(ReactionId id) => save.discovered.Contains(id.ToString());
         public ReactionData Get(ReactionId id) => reactions.FirstOrDefault(r => r != null && r.id == id);
@@ -209,9 +207,7 @@ namespace MixLab
 
         void SetState(MixState s) { State = s; OnStateChanged?.Invoke(s); }
 
-        // =====================================================================
         // Servir
-        // =====================================================================
 
         /// <summary>Sirve al cliente lo que hay en el vaso. Funciona también en el entrenamiento (sin puntaje).</summary>
         public bool Serve()
@@ -328,9 +324,7 @@ namespace MixLab
             if (customer && !Busy) customer.Say("¡Cuidado! ¡Casi me sacas un ojo!");
         }
 
-        // =====================================================================
         // Eventos inesperados
-        // =====================================================================
 
         IEnumerator EventLoop()
         {

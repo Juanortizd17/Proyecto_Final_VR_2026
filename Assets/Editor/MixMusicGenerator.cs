@@ -67,7 +67,6 @@ namespace MixLab.EditorTools
             return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
         }
 
-        // ---------------------------------------------------------------------
 
         static void Synthesize(Style style)
         {
@@ -97,7 +96,7 @@ namespace MixLab.EditorTools
         static readonly int[] ArpOrder = { 0, 2, 1, 3, 2, 0, 3, 1 };
         static readonly double[] ClapTaps = { 0.0, 0.011, 0.022 };
 
-        // ---------- House (124 BPM): La menor 7 – Fa mayor 7 – Do mayor 7 – Sol 6 ----------
+        // House (124 BPM): La menor 7 – Fa mayor 7 – Do mayor 7 – Sol 6
 
         static void House()
         {
@@ -126,7 +125,7 @@ namespace MixLab.EditorTools
             }
         }
 
-        // ---------- Electrónica (128 BPM): Fa menor – Re♭ – La♭ – Mi♭, bajo rodante y arpegio ----------
+        // Electrónica (128 BPM): Fa menor – Re♭ – La♭ – Mi♭, bajo rodante y arpegio
 
         static void Electronica()
         {
@@ -152,7 +151,7 @@ namespace MixLab.EditorTools
             }
         }
 
-        // ---------- Guaracha (128 BPM): percusión tribal, bajo de una nota y pito ----------
+        // Guaracha (128 BPM): percusión tribal, bajo de una nota y pito
 
         static void Guaracha()
         {
@@ -191,7 +190,7 @@ namespace MixLab.EditorTools
             }
         }
 
-        // ---------- Rock (120 BPM): batería, guitarra distorsionada en quintas, bajo y solo ----------
+        // Rock (120 BPM): batería, guitarra distorsionada en quintas, bajo y solo
 
         static void Rock()
         {
@@ -250,9 +249,7 @@ namespace MixLab.EditorTools
             Pluck(t + spb * 1.5, freq, amp * 0.28f, -0.6f, bright);
         }
 
-        // ---------------------------------------------------------------------
         // Instrumentos
-        // ---------------------------------------------------------------------
 
         static void Add(int i, float l, float r)
         {

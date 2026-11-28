@@ -94,9 +94,7 @@ namespace MixLab
                              $"Reacciones descubiertas: <b>{gm.DiscoveredCount}/{gm.Reactions.Count}</b>";
         }
 
-        // =====================================================================
         // Botones
-        // =====================================================================
 
         public void Play() => Close();
 
