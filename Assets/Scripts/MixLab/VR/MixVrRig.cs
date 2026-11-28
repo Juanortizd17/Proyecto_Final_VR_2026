@@ -108,6 +108,9 @@ namespace MixLab
         /// <summary>true cuando la cabeza ya quedó en el puesto de trabajo (el menú VR se coloca después).</summary>
         public static bool Placed { get; private set; }
 
+        /// <summary>Altura mínima de los ojos: jugando sentado, el juego sube la vista a la de alguien de pie.</summary>
+        const float SeatedEyeHeight = 1.6f;
+
         /// <summary>
         /// El Quest coloca al jugador según dónde esté parado en su habitación: podría aparecer dentro
         /// de la barra o de espaldas. Se espera a que el visor reporte la cabeza y se mueve el XR Origin
@@ -126,8 +129,10 @@ namespace MixLab
             if (origin && cam)
             {
                 origin.MatchOriginUpCameraForward(Vector3.up, Vector3.forward);
-                origin.MoveCameraToWorldLocation(new Vector3(station.x, cam.position.y, station.z));
-                Debug.Log($"[MixVrRig] Jugador colocado en el puesto (altura de ojos {cam.position.y:0.00} m)");
+                // Sentado los ojos quedan muy bajos para la barra: se sube a la altura de alguien de pie
+                float eyes = Mathf.Max(cam.position.y, SeatedEyeHeight);
+                origin.MoveCameraToWorldLocation(new Vector3(station.x, eyes, station.z));
+                Debug.Log($"[MixVrRig] Jugador colocado en el puesto (ojos a {cam.position.y:0.00} m)");
             }
             Placed = true;
         }

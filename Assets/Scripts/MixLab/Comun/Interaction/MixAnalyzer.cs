@@ -18,7 +18,6 @@ namespace MixLab
         [SerializeField] Renderer lamp;
         [SerializeField] AudioSource sfx;
         [SerializeField] AudioClip beep;
-        [SerializeField] float fuseSeconds = 9f;
 
         static readonly Color Idle = new Color(0.07f, 0.05f, 0.13f, 0.94f);
         static readonly Color Green = new Color(0.1f, 0.42f, 0.2f, 0.96f);
@@ -62,7 +61,7 @@ namespace MixLab
             bool explosive = !glass.Shattered && !glass.Busy && ReactionRules.WillExplode(glass.Contents, temp);
 
             // Cuenta regresiva de la mezcla explosiva (se detiene mientras el cliente la tiene)
-            if (explosive && !wasExplosive) { fuse = fuseSeconds; lastBeep = -1; }
+            if (explosive && !wasExplosive) { fuse = GameSettings.Current.cuentaRegresiva; lastBeep = -1; }
             wasExplosive = explosive;
             glass.Unstable = explosive && !serving;
             if (explosive && !serving)

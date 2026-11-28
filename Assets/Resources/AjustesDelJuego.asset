@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0879f637f9e41146ad1bf4fa5d86026, type: 3}
+  m_Name: AjustesDelJuego
+  m_EditorClassIdentifier: 
+  duracionTurno: 240
+  pacienciaPorPedido: 50
+  desmayosParaPerder: 3
+  puntosPedidoPerfecto: 100
+  bonoRapidezMaximo: 50
+  bonoEstabilizar: 20
+  castigoPaciencia: 30
+  castigoExplosion: 30
+  primerEvento: 40
+  esperaEntreEventos: 45
+  duracionHoraPico: 12
+  rapidezHoraPico: 2.2
+  duracionApagon: 9
+  cuentaRegresiva: 9
+  pedidosPorClienteMin: 2
+  pedidosPorClienteMax: 3

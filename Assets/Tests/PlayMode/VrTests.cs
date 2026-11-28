@@ -66,7 +66,7 @@ namespace MixLab.Tests
             Assert.IsNull(Object.FindFirstObjectByType<DesktopPlayer>(), "El jugador de PC se apaga");
             Assert.IsNotNull(GameObject.Find("XR Origin (XR Rig)"), "El XR Origin queda activo");
             var grabs = Object.FindObjectsByType<XRGrabInteractable>(FindObjectsSortMode.None);
-            Assert.AreEqual(20, grabs.Count(g => g.enabled), "19 ingredientes + el vaso se pueden agarrar");
+            Assert.AreEqual(Object.FindObjectsByType<Bottle>(FindObjectsSortMode.None).Length + 1, grabs.Count(g => g.enabled), "Cada ingrediente y el vaso se pueden agarrar");
             Assert.AreEqual(2, Object.FindObjectsByType<XRSimpleInteractable>(FindObjectsSortMode.None).Count(s => s.enabled), "2 palancas");
             Assert.IsTrue(Object.FindFirstObjectByType<CoasterSocket>().enabled, "Socket del posavasos activo");
             var tutorial = Object.FindFirstObjectByType<MixTutorial>();

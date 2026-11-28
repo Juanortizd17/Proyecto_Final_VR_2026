@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de cambios rápidos — Laboratorio de Mezclas</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#1b1530; --muted:#5d5878; --copper:#c8701e; --teal:#1f9e90; --soft:#f4f2f9; --line:#ddd8ea; --red:#c8363b; --green:#1f8f55; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 6mm; padding-bottom: 2mm; border-bottom: 3px solid var(--copper); page-break-before: always; }
+  h1 .n { color: var(--copper); margin-right: 3mm; }
+  h2 { font-size: 14pt; margin: 7mm 0 2mm; color: var(--ink); }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; color: var(--teal); }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  h2 + .say, h2 + p, h3 + p, h2 + table, h2 + ul, h2 + ol, h2 + pre { break-before: avoid; page-break-before: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; background: var(--soft); padding: 0 1.2mm; border-radius: 2px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #1b1530; color: #f7d9b4; padding: 3mm 4mm; border-radius: 4px; white-space: pre-wrap; page-break-inside: avoid; margin: 0 0 3mm; line-height: 1.35; }
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 9.4pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: var(--ink); color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: 600; }
+  td { border-bottom: 1px solid var(--line); padding: 1.4mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf9fd; }
+  .box { background: var(--soft); border-left: 4px solid var(--teal); padding: 3mm 4mm; margin: 2mm 0 4mm; border-radius: 3px; page-break-inside: avoid; }
+  .box.copper { border-left-color: var(--copper); }
+  .box.red { border-left-color: var(--red); }
+  .box b.t { display: block; margin-bottom: 1mm; }
+  .say { background: #fff7ee; border: 1px solid #f0c99c; border-radius: 4px; padding: 3mm 4mm; margin: 2mm 0 4mm; font-size: 11pt; page-break-inside: avoid; }
+  .say::before { content: "Para decirlo en voz alta"; display: block; font-size: 8.5pt; font-weight: 700; color: var(--copper); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 1mm; }
+  figure { margin: 2mm 0 4mm; page-break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border-radius: 4px; border: 1px solid var(--line); }
+  figure.half img { max-width: 49%; }
+  figcaption { font-size: 8.8pt; color: var(--muted); font-style: italic; margin-top: 1mm; }
+  .two { display: flex; gap: 4mm; }
+  .two > * { flex: 1; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 2mm; border-radius: 3px; color: #fff; }
+  .g { background: var(--green); } .a { background: #c98a12; } .r { background: var(--red); }
+  .muted { color: var(--muted); }
+  .cover { page-break-after: always; height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { background: var(--ink); color: #fff; padding: 14mm 12mm; border-radius: 6px; }
+  .cover h0 { display: block; font-size: 34pt; font-weight: 800; line-height: 1.1; }
+  .cover .sub { color: #f2a54a; font-size: 14pt; margin-top: 4mm; }
+  .cover img { width: 100%; border-radius: 6px; }
+  .toc { columns: 2; column-gap: 8mm; font-size: 10pt; }
+  .toc div { break-inside: avoid; margin-bottom: 1.2mm; }
+  .toc span { color: var(--copper); font-weight: 700; display: inline-block; width: 8mm; }
+  .flow { display: flex; align-items: stretch; gap: 1.5mm; margin: 2mm 0 4mm; page-break-inside: avoid; }
+  .flow div { flex: 1; background: var(--soft); border-radius: 4px; padding: 2mm; font-size: 9pt; text-align: center; }
+  .flow div b { display: block; color: var(--copper); font-size: 10pt; }
+  .flow i { align-self: center; color: var(--muted); font-style: normal; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="top">
+    <h0>Guía de cambios rápidos</h0>
+    <div class="sub">Laboratorio de Mezclas · qué cambiar y dónde, si el profesor lo pide</div>
+    <p style="margin-top:6mm;color:#d9d4ea">Para tener a mano en clase y para estudiar.<br>
+    Cada cambio dice: <b>qué archivo</b>, <b>qué línea</b>, <b>cómo se escribe</b> y <b>qué hacer después</b>.</p>
+  </div>
+  <img src="../screenshots/mix/05_estacion.png" alt="Estación de mezcla">
+  <p class="muted" style="font-size:9pt">Regla de oro: casi todo se encuentra desde Unity en el menú
+  <b>Tools › Laboratorio de Mezclas › Cambiar</b>, que abre el archivo justo en la línea correcta.</p>
+</section>
+
+<h1 style="page-break-before:avoid">Contenido</h1>
+<div class="toc">
+  <div><span>1</span>Cómo funciona: los 3 lugares</div>
+  <div><span>2</span>El menú "Cambiar"</div>
+  <div><span>3</span>Tabla: si piden esto, cambia aquí</div>
+  <div><span>4</span>Números del juego</div>
+  <div><span>5</span>Bebidas (recetas)</div>
+  <div><span>6</span>Ingredientes</div>
+  <div><span>7</span>Reacciones</div>
+  <div><span>8</span>Reglas químicas</div>
+  <div><span>9</span>Clientes (los muñecos)</div>
+  <div><span>10</span>Público y ambiente</div>
+  <div><span>11</span>Textos del juego</div>
+  <div><span>12</span>Música</div>
+  <div><span>13</span>Controles de VR y PC</div>
+  <div><span>14</span>Después de cambiar: probar y compilar</div>
+  <div><span>15</span>Errores comunes</div>
+  <div><span>16</span>Hoja de memoria</div>
+</div>
+
+<!-- ================= 1 ================= -->
+<h1><span class="n">1</span>Cómo funciona: los 3 lugares</h1>
+<p>Todo lo que el profesor puede pedir cambiar está en <b>uno de tres lugares</b>. Saber cuál es el primer paso.</p>
+
+<table>
+  <tr><th>Lugar</th><th>Qué tiene</th><th>Cómo se cambia</th><th>Después</th></tr>
+  <tr><td><b>A. Ajustes del juego</b><br><code>Assets/Resources/AjustesDelJuego</code></td>
+      <td>Números: tiempo del turno, paciencia, puntos, desmayos, eventos, cuenta regresiva, cada cuánto cambia el cliente.</td>
+      <td>En Unity, con el Inspector (casillas). <b>Sin tocar código.</b></td>
+      <td>Darle <b>Play</b>. Ya está.</td></tr>
+  <tr><td><b>B. Contenido del juego</b><br><code>Assets/Editor/ContenidoDelJuego.cs</code></td>
+      <td>Ingredientes, bebidas (recetas) y reacciones: nombres, frases, colores, puntos.</td>
+      <td>Editando las líneas <code>Add(...)</code>. Una línea = un ingrediente, una bebida o una reacción.</td>
+      <td><b>Tools › Mix Lab › Build Scene</b> y luego Play.</td></tr>
+  <tr><td><b>C. Scripts</b><br><code>Assets/Scripts/MixLab/...</code></td>
+      <td>Clientes, textos de pantallas, reglas químicas, controles.</td>
+      <td>Editando el texto o el número en el script que indica esta guía.</td>
+      <td>Play (y <b>Build Scene</b> si es algo de la escena: clientes, letreros, estante).</td></tr>
+</table>
+
+<div class="box copper"><b class="t">¿Por qué "Build Scene"?</b>
+La escena del bar se genera desde código. <b>Tools › Mix Lab › Build Scene</b> vuelve a crear la escena, las botellas del estante
+y los archivos de ingredientes, recetas y reacciones con lo que diga el código. Tarda unos segundos.
+Los <b>Ajustes del juego</b> (lugar A) nunca se borran al hacer Build Scene.</div>
+
+<div class="box red"><b class="t">Importante</b>
+No cambies los ingredientes, recetas o reacciones editando sus archivos en <code>Assets/Data/Mix</code> desde el Inspector:
+el siguiente Build Scene los vuelve a escribir desde <code>ContenidoDelJuego.cs</code>. Cambia siempre el código.</div>
+
+<!-- ================= 2 ================= -->
+<h1><span class="n">2</span>El menú "Cambiar"</h1>
+<p>En Unity, arriba: <b>Tools › Laboratorio de Mezclas › Cambiar</b>. Cada opción abre el archivo correcto en la línea exacta
+(los números se seleccionan en el Inspector; la carpeta de canciones se abre en el explorador).</p>
+<table>
+  <tr><th>Opción del menú</th><th>Abre</th></tr>
+  <tr><td>Números del juego (tiempo, puntos, eventos)</td><td>AjustesDelJuego en el Inspector</td></tr>
+  <tr><td>Ingredientes</td><td><code>ContenidoDelJuego.cs</code> › lista de ingredientes</td></tr>
+  <tr><td>Bebidas (recetas)</td><td><code>ContenidoDelJuego.cs</code> › lista de recetas</td></tr>
+  <tr><td>Reacciones (textos, puntos, colores)</td><td><code>ContenidoDelJuego.cs</code> › lista de reacciones</td></tr>
+  <tr><td>Reglas químicas (qué reacción ocurre)</td><td><code>ReactionRules.cs</code> › <code>Evaluate</code></td></tr>
+  <tr><td>Orden del estante</td><td><code>MixSceneBuilder.cs</code> › <code>LeftShelf</code>, <code>RightShelf</code>, <code>SideShelf</code></td></tr>
+  <tr><td>Clientes (nombres, ropa, peinados)</td><td><code>Customer.cs</code> › lista <code>Looks</code></td></tr>
+  <tr><td>Público y mesas</td><td><code>MixSceneBuilder.Crowd.cs</code></td></tr>
+  <tr><td>Textos del entrenamiento</td><td><code>MixTutorial.cs</code></td></tr>
+  <tr><td>Textos del menú inicial</td><td><code>MixSceneBuilder.Boards.cs</code> › <code>BuildMainMenu</code></td></tr>
+  <tr><td>Frases de cierre del turno</td><td><code>MixBoard.cs</code> › <code>Feedback</code></td></tr>
+  <tr><td>Avisos de eventos (hora pico, apagón)</td><td><code>MixGameManager.cs</code> › <code>EventLoop</code></td></tr>
+  <tr><td>Letreros de neón del bar</td><td><code>MixSceneBuilder.Ambience.cs</code></td></tr>
+  <tr><td>Controles VR (verter, agitar, palancas)</td><td><code>VrPourable.cs</code> (y <code>VrGlass.cs</code>, <code>VrLever.cs</code>)</td></tr>
+  <tr><td>Movimiento en PC</td><td><code>DesktopPlayer.cs</code></td></tr>
+  <tr><td>Calidad gráfica</td><td><code>QualityGovernor.cs</code></td></tr>
+  <tr><td>Carpeta de canciones</td><td><code>Assets/StreamingAssets/Musica</code></td></tr>
+</table>
+
+<!-- ================= 3 ================= -->
+<h1><span class="n">3</span>Tabla: si piden esto, cambia aquí</h1>
+<table style="font-size:8.8pt">
+  <tr><th>Si el profesor pide…</th><th>Dónde</th><th>Qué cambiar</th></tr>
+  <tr><td>Más / menos tiempo de turno</td><td>A · AjustesDelJuego</td><td><b>Duración Turno</b> (segundos)</td></tr>
+  <tr><td>Que el cliente espere más o menos</td><td>A</td><td><b>Paciencia Por Pedido</b></td></tr>
+  <tr><td>Que se pierda con más o menos desmayos</td><td>A</td><td><b>Desmayos Para Perder</b></td></tr>
+  <tr><td>Cambiar los puntos</td><td>A</td><td><b>Puntos Pedido Perfecto</b>, <b>Bono Rapidez Maximo</b>, <b>Bono Estabilizar</b>, <b>Castigo…</b></td></tr>
+  <tr><td>Puntos de cada reacción</td><td>B · reacciones</td><td>El número de puntos en la línea de la reacción (cap. 7)</td></tr>
+  <tr><td>Eventos más seguidos, más largos o que no haya</td><td>A</td><td><b>Primer Evento</b>, <b>Espera Entre Eventos</b>, <b>Duracion…</b> (poner Primer Evento muy alto, p. ej. 9999, para que no haya)</td></tr>
+  <tr><td>Más / menos tiempo para estabilizar</td><td>A</td><td><b>Cuenta Regresiva</b></td></tr>
+  <tr><td>Que el cliente cambie más o menos seguido</td><td>A</td><td><b>Pedidos Por Cliente Min / Max</b></td></tr>
+  <tr><td>Agregar o quitar una bebida</td><td>B · recetas</td><td>Agregar o borrar una línea <code>Add(...)</code> (cap. 5)</td></tr>
+  <tr><td>Cambiar los ingredientes de una bebida</td><td>B · recetas</td><td>Los nombres al final de su línea</td></tr>
+  <tr><td>Que una bebida exija frío o caliente</td><td>B · recetas</td><td>El 4.º valor: <code>null</code>, <code>hot</code> o <code>cold</code></td></tr>
+  <tr><td>Agregar un ingrediente</td><td>B · ingredientes + estante</td><td>Línea <code>Add(...)</code> y su nombre en el estante (cap. 6)</td></tr>
+  <tr><td>Cambiar el color de un ingrediente</td><td>B · ingredientes</td><td>El <code>new Color(r, g, b)</code> de su línea</td></tr>
+  <tr><td>Cambiar lo que dice el cliente al reaccionar</td><td>B · reacciones</td><td>La 4.ª frase de la línea de la reacción</td></tr>
+  <tr><td>Cambiar qué mezcla provoca qué reacción</td><td>C · ReactionRules.cs</td><td>La condición en <code>Evaluate</code> (cap. 8)</td></tr>
+  <tr><td>Que el analizador marque otra cosa como tóxica</td><td>C · ReactionRules.cs</td><td><code>Classify</code> (cap. 8)</td></tr>
+  <tr><td>Agregar o cambiar un cliente</td><td>C · Customer.cs</td><td>Una línea <code>new Look(...)</code> (cap. 9)</td></tr>
+  <tr><td>Cambiar el nombre del primer cliente (Ramiro)</td><td>C · Customer.cs</td><td>La primera línea de <code>Looks</code> (y <code>Setup("Ramiro"…)</code> en MixSceneBuilder.cs)</td></tr>
+  <tr><td>Más o menos gente en el bar</td><td>C · QualityGovernor.cs</td><td><code>crowdPerTier</code> (cap. 10)</td></tr>
+  <tr><td>Cambiar textos del entrenamiento</td><td>C · MixTutorial.cs</td><td><code>DesktopSteps</code> (PC) y <code>VrSteps</code> (VR)</td></tr>
+  <tr><td>Cambiar textos del menú o "Cómo jugar"</td><td>C · Boards.cs / MainMenu.cs</td><td>Etiquetas de botones / <code>HowToPc</code>, <code>HowToVr</code></td></tr>
+  <tr><td>Cambiar un letrero del bar</td><td>C · Ambience.cs</td><td>El texto dentro de <code>NeonSign(...)</code></td></tr>
+  <tr><td>Poner otras canciones</td><td>Carpeta Musica</td><td>Copiar mp3 en la carpeta del género (cap. 12)</td></tr>
+  <tr><td>Que sea más fácil verter o agitar en VR</td><td>C · VrPourable / VrGlass</td><td><code>pourAngle</code>, <code>shakesNeeded</code>… (cap. 13)</td></tr>
+  <tr><td>Que el jugador camine más rápido en PC</td><td>C · DesktopPlayer.cs</td><td><code>walkSpeed</code>, <code>sprintSpeed</code></td></tr>
+</table>
+
+<!-- ================= 4 ================= -->
+<h1><span class="n">4</span>Números del juego</h1>
+<p><b>Tools › Laboratorio de Mezclas › Cambiar › Números del juego</b>. Se selecciona el archivo <code>AjustesDelJuego</code> y en el Inspector
+aparecen las casillas. Al pasar el mouse sobre cada una sale una explicación. Se cambia el número y se le da <b>Play</b>.</p>
+<table>
+  <tr><th>Casilla</th><th>Valor actual</th><th>Qué controla</th></tr>
+  <tr><td colspan="3"><b>Turno</b></td></tr>
+  <tr><td>Duración Turno</td><td>240</td><td>Segundos que dura el turno (4 minutos)</td></tr>
+  <tr><td>Paciencia Por Pedido</td><td>50</td><td>Segundos que espera el cliente por cada pedido</td></tr>
+  <tr><td>Desmayos Para Perder</td><td>3</td><td>Desmayos que suspenden el turno</td></tr>
+  <tr><td colspan="3"><b>Puntos</b></td></tr>
+  <tr><td>Puntos Pedido Perfecto</td><td>100</td><td>Puntos de un pedido perfecto</td></tr>
+  <tr><td>Bono Rapidez Maximo</td><td>50</td><td>Bono extra si se sirve rápido (con la paciencia llena)</td></tr>
+  <tr><td>Bono Estabilizar</td><td>20</td><td>Bono por servir una mezcla estabilizada con frío</td></tr>
+  <tr><td>Castigo Paciencia</td><td>30</td><td>Se resta si el cliente se cansa de esperar</td></tr>
+  <tr><td>Castigo Explosion</td><td>30</td><td>Se resta si el vaso estalla en la estación</td></tr>
+  <tr><td colspan="3"><b>Eventos inesperados</b></td></tr>
+  <tr><td>Primer Evento</td><td>40</td><td>Segundos hasta el primer evento</td></tr>
+  <tr><td>Espera Entre Eventos</td><td>45</td><td>Segundos entre un evento y otro</td></tr>
+  <tr><td>Duracion Hora Pico</td><td>12</td><td>Segundos de la hora pico</td></tr>
+  <tr><td>Rapidez Hora Pico</td><td>2.2</td><td>Cuánto más rápido baja la paciencia en hora pico</td></tr>
+  <tr><td>Duracion Apagon</td><td>9</td><td>Segundos del apagón</td></tr>
+  <tr><td colspan="3"><b>Mezclas inestables y clientes</b></td></tr>
+  <tr><td>Cuenta Regresiva</td><td>9</td><td>Segundos antes de que estalle una mezcla inestable</td></tr>
+  <tr><td>Pedidos Por Cliente Min / Max</td><td>2 / 3</td><td>Cada cuántos pedidos llega un cliente nuevo</td></tr>
+</table>
+<div class="say">"Todos los números del juego están en un solo archivo de ajustes, un ScriptableObject. Se cambian desde el Inspector sin tocar código."</div>
+
+<!-- ================= 5 ================= -->
+<h1><span class="n">5</span>Bebidas (recetas)</h1>
+<p><b>Tools › Laboratorio de Mezclas › Cambiar › Bebidas</b> abre <code>ContenidoDelJuego.cs</code> en la lista de recetas. Cada línea es una bebida:</p>
+<pre>Add("CubaLibre", "Cuba libre", "un cuba libre", null, "Ron", "Cola", "Hielo");
+     │            │             │                │     └── ingredientes (de 1 a 4)
+     │            │             │                └── temperatura: null (cualquiera), hot (caliente) o cold (frío)
+     │            │             └── cómo la pide el cliente: "Quiero ______, por favor."
+     │            └── nombre que sale en el tablero
+     └── código interno (sin espacios ni tildes; no se repite)</pre>
+
+<h2>Agregar una bebida</h2>
+<ol>
+  <li>Copia una línea parecida y pégala debajo.</li>
+  <li>Cambia el código, el nombre, la frase, la temperatura y los ingredientes. Ejemplo:
+  <pre>Add("LimonadaNaranja", "Limonada de naranja", "una limonada de naranja", null, "Limon", "Naranja", "Agua", "Hielo");</pre></li>
+  <li><b>Tools › Mix Lab › Build Scene</b> y Play. La bebida ya puede salir como pedido.</li>
+</ol>
+
+<h2>Reglas para que funcione</h2>
+<ul>
+  <li>Los ingredientes se escriben con su <b>código</b>, no con el nombre visible: <code>"Limon"</code> (no "Limón"), <code>"Cafe"</code>, <code>"Azucar"</code>, <code>"Aji"</code>, <code>"SalsaDiablo"</code>, <code>"Pina"</code>, <code>"Coco"</code>, <code>"Vino"</code>.</li>
+  <li>Máximo <b>4 ingredientes</b> (es lo que cabe en el vaso). Se puede repetir uno, como <code>"Cafe", "Cafe"</code>.</li>
+  <li>Ojo con las mezclas peligrosas: si la bebida incluye, por ejemplo, gas y efervescente sin hielo, <b>siempre explotará</b>
+  aunque sea el pedido, porque las reglas peligrosas van primero (cap. 8).</li>
+  <li>Para quitar una bebida, se borra su línea.</li>
+</ul>
+
+<h2>Códigos de los ingredientes</h2>
+<table>
+  <tr><th>Código</th><th>Se ve como</th><th>Código</th><th>Se ve como</th></tr>
+  <tr><td>Agua</td><td>Agua</td><td>Cola</td><td>Cola</td></tr>
+  <tr><td>Hielo</td><td>Hielo</td><td>Cerveza</td><td>Cerveza</td></tr>
+  <tr><td>Limon</td><td>Limón</td><td>Ron</td><td>Ron</td></tr>
+  <tr><td>Naranja</td><td>Naranja</td><td>Tequila</td><td>Tequila</td></tr>
+  <tr><td>Menta</td><td>Menta</td><td>Aji</td><td>Ají</td></tr>
+  <tr><td>Leche</td><td>Leche</td><td>SalsaDiablo</td><td>Salsa del Diablo</td></tr>
+  <tr><td>Cafe</td><td>Café</td><td>Efervescente</td><td>Efervescente</td></tr>
+  <tr><td>Azucar</td><td>Azúcar</td><td>Coco</td><td>Crema de coco</td></tr>
+  <tr><td>Soda</td><td>Soda</td><td>Pina</td><td>Piña</td></tr>
+  <tr><td></td><td></td><td>Vino</td><td>Vino tinto</td></tr>
+</table>
+
+<!-- ================= 6 ================= -->
+<h1><span class="n">6</span>Ingredientes</h1>
+<p><b>Tools › Laboratorio de Mezclas › Cambiar › Ingredientes</b>. Cada línea es un ingrediente:</p>
+<pre>Add("Ron", "Ron", "alcohol", new Color(0.78f, 0.52f, 0.23f), new MixProps { alcohol = 1 });
+     │      │      │          │                                └── propiedades químicas
+     │      │      │          └── color del líquido (rojo, verde, azul de 0 a 1)
+     │      │      └── etiqueta pequeña bajo el nombre
+     │      └── nombre visible
+     └── código interno</pre>
+
+<h2>Propiedades disponibles</h2>
+<p><code>water</code> (agua), <code>cold</code> (frío), <code>acid</code> (ácido), <code>fruit</code> (frutal), <code>mint</code> (menta), <code>dairy</code> (lácteo),
+<code>caffeine</code> (cafeína), <code>sweet</code> (dulce), <code>gas</code>, <code>alcohol</code>, <code>spicy</code> (picante), <code>fizz</code> (efervescente).
+Se pueden combinar y usar números mayores: <code>new MixProps { alcohol = 2, fruit = 1 }</code>.</p>
+
+<h2>Agregar un ingrediente (3 pasos)</h2>
+<ol>
+  <li>En la lista de ingredientes, agrega la línea. Ejemplo:
+  <pre>Add("Mango", "Mango", "frutal + dulce", new Color(1f, 0.7f, 0.1f), new MixProps { fruit = 1, sweet = 1 });</pre></li>
+  <li>Ponlo en el estante: <b>Cambiar › Orden del estante</b> y agrega <code>"Mango"</code> a una de las listas
+  (<code>LeftShelf</code> izquierda, <code>RightShelf</code> derecha o <code>SideShelf</code> el brazo de la L). Cada lista tiene 8 lugares
+  cómodos (la lateral, 3); si se agregan más, la fila se alarga.</li>
+  <li><b>Tools › Mix Lab › Build Scene</b>. Aparece una botella genérica del color del ingrediente, ya agarrable y con su etiqueta.</li>
+</ol>
+<p>Luego se puede usar en recetas con su código (<code>"Mango"</code>).</p>
+<div class="box"><b class="t">Cambiar el color o la etiqueta de uno existente</b>Se cambia en su línea y Build Scene. Para cambiar el nombre visible
+(por ejemplo "Salsa del Diablo" → "Salsa Volcán") se cambia el 2.º texto; el código (1.º) se deja igual para no romper recetas.</div>
+
+<!-- ================= 7 ================= -->
+<h1><span class="n">7</span>Reacciones</h1>
+<p><b>Tools › Laboratorio de Mezclas › Cambiar › Reacciones</b>. Cada línea es una reacción:</p>
+<pre>Add(ReactionId.Nausea, "Náusea verde", "Leche + limón", "Ay no… ¡BUAAAGH!", -50, false, colorPiel, colorLibro, 3.6f);
+     │                  │               │                 │                    │     │      │          │           └── segundos que dura
+     │                  │               │                 │                    │     │      │          └── color en el libro
+     │                  │               │                 │                    │     │      └── color de la piel del cliente
+     │                  │               │                 │                    │     └── true = cuenta como desmayo
+     │                  │               │                 │                    └── puntos (negativos restan)
+     │                  │               │                 └── lo que dice el cliente
+     │                  │               └── pista que sale en el libro
+     │                  └── nombre en el libro
+     └── tipo de reacción (no se cambia)</pre>
+
+<h2>Cambios típicos</h2>
+<ul>
+  <li><b>Puntos</b>: el número (por ejemplo <code>-50</code> → <code>-30</code>).</li>
+  <li><b>Frase del cliente</b>: el 4.º texto.</li>
+  <li><b>Que otra reacción cuente como desmayo</b>: <code>false</code> → <code>true</code>.</li>
+  <li><b>Que dure más</b>: el último número.</li>
+</ul>
+<p>Después: <b>Build Scene</b> y Play.</p>
+
+<div class="box copper"><b class="t">Agregar una reacción nueva</b>
+Es el cambio más largo (3 pasos): (1) agregar su nombre a la lista <code>ReactionId</code> en <code>Scripts/MixLab/Comun/Data/MixEnums.cs</code>;
+(2) agregar su línea <code>Add(ReactionId.Nueva, …)</code> en las reacciones; (3) agregar en <code>ReactionRules.Evaluate</code> la condición que la provoca
+(cap. 8). Los síntomas visuales usarán la cara y el color de piel definidos; si se quiere una animación propia, va en <code>Customer.cs</code>.</div>
+
+<!-- ================= 8 ================= -->
+<h1><span class="n">8</span>Reglas químicas</h1>
+<p><b>Cambiar › Reglas químicas</b> abre <code>ReactionRules.cs</code>. El juego suma las propiedades de lo que hay en el vaso (en <code>p</code>)
+y revisa las reglas <b>de arriba a abajo</b>; se queda con la primera que se cumpla.</p>
+<pre>if (IsExplosive(p) &amp;&amp; !cold) return ReactionId.Explosion;      // gas + efervescente sin frío
+if (p.spicy &gt;= 3 &amp;&amp; p.alcohol &gt; 0) return ReactionId.Desmayo;
+if (IsFlammable(p, temp) &amp;&amp; p.cold == 0) return ReactionId.Llamarada;
+if (p.alcohol &gt;= 3) return ReactionId.Borracho;
+if (p.dairy &gt; 0 &amp;&amp; p.acid &gt; 0) return ReactionId.Nausea;        // leche cortada
+if (MatchesRecipe(mix, temp, order)) return ReactionId.Perfecto;
+...</pre>
+<h2>Cómo leer y cambiar una regla</h2>
+<ul>
+  <li><code>p.alcohol &gt;= 3</code> significa "3 o más de alcohol". Para que el mareo salga con menos alcohol: <code>p.alcohol &gt;= 2</code>.</li>
+  <li><code>&amp;&amp;</code> significa "y". <code>||</code> significa "o".</li>
+  <li><code>cold</code> es verdadero si hay hielo o la palanca está en FRÍO; <code>hot</code>, si la palanca está en CALIENTE.</li>
+  <li>El <b>orden</b> importa: subir una línea le da más prioridad.</li>
+</ul>
+<h2>El analizador (Classify)</h2>
+<p>Más arriba, en el mismo archivo, <code>Classify</code> decide qué marca el analizador:</p>
+<pre>if (IsExplosive(p) &amp;&amp; !Chilled(p, temp)) return MixClass.Inestable;
+if (IsFlammable(p, temp) &amp;&amp; p.cold == 0) return MixClass.Inestable;
+if ((p.spicy &gt;= 3 &amp;&amp; p.alcohol &gt; 0) || (p.dairy &gt; 0 &amp;&amp; p.acid &gt; 0) || p.alcohol &gt;= 3) return MixClass.Toxica;
+return MixClass.Estable;</pre>
+<p>Para que algo más se marque como tóxico, se agrega con <code>||</code> a la línea de <code>Toxica</code>.
+Si se cambia una regla en <code>Evaluate</code>, conviene revisar que el analizador diga lo mismo.</p>
+<p class="muted">Estos cambios no necesitan Build Scene: basta con Play.</p>
+
+<!-- ================= 9 ================= -->
+<h1><span class="n">9</span>Clientes (los muñecos)</h1>
+<p><b>Cambiar › Clientes</b> abre <code>Customer.cs</code> en la lista <code>Looks</code>. Cada línea es un cliente:</p>
+<pre>new Look("Lucía", Rgb(0.87f, 0.66f, 0.50f), Rgb(0.86f, 0.27f, 0.47f), Rgb(0.20f, 0.20f, 0.30f), Rgb(0.08f, 0.06f, 0.06f), HairStyle.Long),
+          │        │                          │                          │                          │                          └── peinado
+          │        │                          │                          │                          └── color del pelo (y cejas, barba)
+          │        │                          │                          └── color del pantalón
+          │        │                          └── color de la camisa
+          │        └── color de piel
+          └── nombre (así se presenta: "¡Hola! Soy Lucía")</pre>
+
+<h2>Opciones</h2>
+<ul>
+  <li><b>Peinados</b>: <code>HairStyle.Short</code> (corto), <code>Long</code> (largo), <code>Bun</code> (moño), <code>Curly</code> (afro), <code>Bald</code> (calvo).</li>
+  <li><b>Gorra</b>: agregar <code>, c: true</code> al final. Color de la gorra: <code>, ac: Rgb(…)</code>.</li>
+  <li><b>Barba</b>: agregar <code>, b: true</code>.</li>
+  <li><b>Colores</b>: <code>Rgb(rojo, verde, azul)</code> con valores de 0 a 1. Ej.: rojo <code>Rgb(0.9f, 0.1f, 0.1f)</code>, blanco <code>Rgb(1f, 1f, 1f)</code>.</li>
+</ul>
+<h2>Ejemplos</h2>
+<pre>new Look("Sofía", Rgb(0.85f, 0.65f, 0.5f), Rgb(0.2f, 0.6f, 0.9f), Rgb(0.15f, 0.15f, 0.2f), Rgb(0.4f, 0.2f, 0.1f), HairStyle.Bun),
+new Look("Profe", Rgb(0.9f, 0.72f, 0.6f), Rgb(0.3f, 0.3f, 0.35f), Rgb(0.1f, 0.1f, 0.12f), Rgb(0.3f, 0.3f, 0.3f), HairStyle.Short, c: true, b: true),</pre>
+<ul>
+  <li>La <b>primera línea</b> es el cliente del entrenamiento (Ramiro). Para cambiar su nombre en el saludo inicial, cambia también <code>Setup("Ramiro", …)</code> en <code>MixSceneBuilder.cs</code> y haz Build Scene.</li>
+  <li>Cada línea termina con <b>coma</b>, menos la última (puede llevarla también).</li>
+  <li>Los clientes nuevos aparecen solos durante el turno; no hace falta Build Scene.</li>
+</ul>
+<figure class="half"><img src="../screenshots/mix/reaccion_Perfecto.png"> <img src="../screenshots/mix/reaccion_Congelado.png"><figcaption>El mismo personaje con distinto aspecto y reacción.</figcaption></figure>
+
+<!-- ================= 10 ================= -->
+<h1><span class="n">10</span>Público y ambiente</h1>
+<h2>Cuánta gente hay</h2>
+<p><b>Cambiar › Calidad gráfica</b> abre <code>QualityGovernor.cs</code>:</p>
+<pre>int[] crowdPerTier = { 999, 16, 8 };    // personajes de fondo en PC Alto, Medio y VR
+int[] extraLightsPerTier = { 999, 4, 2 };</pre>
+<p>En el Quest se usa otra línea más abajo (<code>ConfigureForHeadset</code>): <code>crowdPerTier = new[] { 8, 8, 6 };</code>.
+Subir esos números pone más gente; bajarlos, menos (más fluido en el visor).</p>
+<h2>Dónde está sentada la gente, mesas y modelos</h2>
+<p><b>Cambiar › Público y mesas</b> abre <code>MixSceneBuilder.Crowd.cs</code>: la lista <code>Tables</code> son las posiciones de las mesas,
+<code>Models</code> los personajes de Kenney que se usan, y <code>BuildPatrons</code> coloca a cada grupo (barra, mesas, sofás, bailarines, DJ).
+Después: <b>Build Scene</b>.</p>
+<h2>Letreros de neón</h2>
+<p><b>Cambiar › Letreros de neón</b>: cada <code>NeonSign(...)</code> tiene su texto entre comillas, por ejemplo <code>"HAPPY HOUR\n…"</code>
+(<code>\n</code> es salto de línea). Después: Build Scene.</p>
+
+<!-- ================= 11 ================= -->
+<h1><span class="n">11</span>Textos del juego</h1>
+<table>
+  <tr><th>Texto</th><th>Archivo</th><th>Dónde exactamente</th></tr>
+  <tr><td>Pasos del entrenamiento</td><td><code>MixTutorial.cs</code></td><td><code>DesktopSteps</code> (PC) y <code>VrSteps</code> (VR), un texto por paso</td></tr>
+  <tr><td>Reglas que se muestran durante el turno</td><td><code>MixTutorial.cs</code></td><td>"REGLAS DEL TURNO"</td></tr>
+  <tr><td>Botones del menú inicial</td><td><code>MixSceneBuilder.Boards.cs</code></td><td><code>BuildMainMenu</code>: "JUGAR", "OPCIONES"… (Build Scene)</td></tr>
+  <tr><td>"Cómo jugar"</td><td><code>MainMenu.cs</code></td><td><code>HowToPc</code> y <code>HowToVr</code></td></tr>
+  <tr><td>Frase final según el desempeño</td><td><code>MixBoard.cs</code></td><td><code>Feedback()</code></td></tr>
+  <tr><td>Saludo del cliente</td><td><code>MixGameManager.cs</code></td><td>"¡Hola! Soy …"</td></tr>
+  <tr><td>Avisos de hora pico y apagón</td><td><code>MixGameManager.cs</code></td><td><code>EventLoop</code></td></tr>
+  <tr><td>Letrero del analizador</td><td><code>MixAnalyzer.cs</code></td><td>"MEZCLA ESTABLE", "INESTABLE", "TÓXICA"</td></tr>
+  <tr><td>Ayuda de controles en PC</td><td><code>MixInteractor.cs</code></td><td><code>HelpText</code></td></tr>
+  <tr><td>Lo que dice el cliente en cada reacción</td><td><code>ContenidoDelJuego.cs</code></td><td>Reacciones, 4.º texto (Build Scene)</td></tr>
+  <tr><td>Cómo pide cada bebida</td><td><code>ContenidoDelJuego.cs</code></td><td>Recetas, 3.er texto (Build Scene)</td></tr>
+</table>
+<div class="box"><b class="t">Formato de los textos</b><code>\n</code> = salto de línea · <code>&lt;b&gt;texto&lt;/b&gt;</code> = negrita ·
+<code>&lt;size=24&gt;texto&lt;/size&gt;</code> = tamaño · <code>&lt;color=#FF0000&gt;texto&lt;/color&gt;</code> = color.
+Los textos van siempre entre comillas <code>"…"</code>.</div>
+
+<!-- ================= 12 ================= -->
+<h1><span class="n">12</span>Música</h1>
+<ul>
+  <li><b>Canciones propias</b>: en <code>Assets/StreamingAssets/Musica/&lt;Género&gt;</code> (House, Electronica, Guaracha, Rock). Nombres que empiecen con 01, 02, 03 para el orden. Una carpeta nueva crea un género nuevo.</li>
+  <li><b>Para el .exe ya compilado</b>: también en <code>Builds/Windows/LaboratorioMezclas_Data/StreamingAssets/Musica</code> (o recompilar, que las copia solo).</li>
+  <li><b>Para el Quest</b>: van dentro del APK; hay que recompilarlo después de cambiar canciones.</li>
+  <li><b>Volumen inicial</b>: en el juego, menú <b>Opciones</b> o la rockola; se recuerda solo.</li>
+  <li><b>Las pistas originales</b> (las que hizo el código): <code>Assets/Editor/MixMusicGenerator.cs</code>, menú <b>Tools › Mix Lab › Regenerate Music</b>.</li>
+</ul>
+
+<!-- ================= 13 ================= -->
+<h1><span class="n">13</span>Controles de VR y PC</h1>
+<table>
+  <tr><th>Si piden…</th><th>Archivo</th><th>Valor</th></tr>
+  <tr><td>Verter con menos inclinación</td><td><code>VrPourable.cs</code></td><td><code>pourAngle = 100</code> (grados; menos = más fácil)</td></tr>
+  <tr><td>Verter más rápido</td><td><code>VrPourable.cs</code></td><td><code>pourSeconds = 0.35</code></td></tr>
+  <tr><td>Que no haya que apuntar tan exacto al vaso</td><td><code>VrPourable.cs</code></td><td><code>aimRadius = 0.11</code> (metros; más = más fácil)</td></tr>
+  <tr><td>Agitar con menos sacudidas</td><td><code>VrGlass.cs</code></td><td><code>shakesNeeded = 5</code>, <code>shakeSpeed = 0.8</code></td></tr>
+  <tr><td>Palanca de temperatura más sensible</td><td><code>VrLever.cs</code></td><td><code>sideStep = 0.04</code> (metros)</td></tr>
+  <tr><td>Altura de la vista al jugar sentado</td><td><code>MixVrRig.cs</code></td><td><code>SeatedEyeHeight = 1.6</code></td></tr>
+  <tr><td>Caminar más rápido en PC</td><td><code>DesktopPlayer.cs</code></td><td><code>walkSpeed = 2.4</code>, <code>sprintSpeed = 4.0</code></td></tr>
+  <tr><td>Capacidad del vaso</td><td><code>MixGlass.cs</code></td><td><code>Capacity = 4</code> (si se sube, el vaso muestra solo 4 capas)</td></tr>
+</table>
+<p class="muted">Ojo: los valores marcados con <code>[SerializeField]</code> quedan guardados en la escena; después de cambiarlos en el código, haz <b>Build Scene</b> para que se apliquen.</p>
+
+<!-- ================= 14 ================= -->
+<h1><span class="n">14</span>Después de cambiar: probar y compilar</h1>
+<ol>
+  <li><b>Probar en Unity</b>: abrir <code>Assets/Scenes/MixLab.unity</code> y darle <b>Play</b>.</li>
+  <li><b>Si hay errores</b>: aparecen en rojo en la ventana <b>Console</b> (abajo). Doble clic en el error lleva a la línea.</li>
+  <li><b>Pruebas automáticas</b>: <b>Window › General › Test Runner › PlayMode › Run All</b>. Si todo sale en verde, nada se rompió.</li>
+  <li><b>Compilar para PC</b>: <b>Tools › Laboratorio de Mezclas › Build Windows App</b> → <code>Builds/Windows/LaboratorioMezclas.exe</code>.</li>
+  <li><b>Compilar para Quest</b>: <b>Tools › Laboratorio de Mezclas › Switch Platform to Meta Quest (Android)</b> y luego <b>Build Quest APK</b> → <code>Builds/LaboratorioMezclas.apk</code>. (Para volver a PC: <b>Switch Platform to Windows</b>.)</li>
+</ol>
+<div class="box"><b class="t">Orden recomendado en clase</b>Cambiar → (Build Scene si es contenido) → Play → mostrar. Compilar el .exe o el APK solo si hay que entregarlo.</div>
+
+<!-- ================= 15 ================= -->
+<h1><span class="n">15</span>Errores comunes</h1>
+<table>
+  <tr><th>Qué pasa</th><th>Por qué</th><th>Solución</th></tr>
+  <tr><td>Cambié una receta en el Inspector y volvió a como estaba</td><td>Build Scene la reescribe desde el código</td><td>Cambiarla en <code>ContenidoDelJuego.cs</code></td></tr>
+  <tr><td>Cambié el código pero no se nota</td><td>Faltó Build Scene</td><td>Tools › Mix Lab › Build Scene</td></tr>
+  <tr><td>Error "KeyNotFoundException" al hacer Build Scene</td><td>Un ingrediente mal escrito en una receta o en el estante</td><td>Usar el código exacto (<code>"Limon"</code>, no "Limón")</td></tr>
+  <tr><td>Error rojo con "; expected" o ") expected"</td><td>Falta una coma, comilla o paréntesis</td><td>Copiar el formato de una línea que funcione</td></tr>
+  <tr><td>La bebida nueva explota aunque esté bien hecha</td><td>Incluye una mezcla peligrosa (las reglas peligrosas van antes)</td><td>Agregarle hielo o cambiar los ingredientes</td></tr>
+  <tr><td>El ingrediente nuevo no aparece</td><td>No está en el estante</td><td>Agregarlo a <code>LeftShelf</code>/<code>RightShelf</code>/<code>SideShelf</code></td></tr>
+  <tr><td>Las canciones nuevas no suenan en el Quest</td><td>Van dentro del APK</td><td>Recompilar el APK</td></tr>
+</table>
+
+<!-- ================= 16 ================= -->
+<h1><span class="n">16</span>Hoja de memoria</h1>
+<table>
+  <tr><th>Quiero cambiar…</th><th>Voy a…</th><th>Y luego…</th></tr>
+  <tr><td>Un número (tiempo, puntos, eventos)</td><td>Cambiar › Números del juego</td><td>Play</td></tr>
+  <tr><td>Una bebida</td><td>Cambiar › Bebidas</td><td>Build Scene + Play</td></tr>
+  <tr><td>Un ingrediente</td><td>Cambiar › Ingredientes (+ Orden del estante si es nuevo)</td><td>Build Scene + Play</td></tr>
+  <tr><td>Una reacción (texto, puntos)</td><td>Cambiar › Reacciones</td><td>Build Scene + Play</td></tr>
+  <tr><td>Qué mezcla provoca qué</td><td>Cambiar › Reglas químicas</td><td>Play</td></tr>
+  <tr><td>Un cliente</td><td>Cambiar › Clientes</td><td>Play</td></tr>
+  <tr><td>La gente del bar</td><td>Cambiar › Calidad gráfica / Público y mesas</td><td>Build Scene + Play</td></tr>
+  <tr><td>Un texto de pantalla</td><td>Cambiar › Textos del…</td><td>Play (Build Scene si es menú o letrero)</td></tr>
+  <tr><td>Las canciones</td><td>Cambiar › Carpeta de canciones</td><td>Play (recompilar APK para el Quest)</td></tr>
+  <tr><td>Los controles</td><td>Cambiar › Controles VR / Movimiento en PC</td><td>Build Scene + Play</td></tr>
+</table>
+<div class="say">"El juego está pensado para cambiarse rápido: los números están en un archivo de ajustes que se edita en el Inspector,
+el contenido (ingredientes, bebidas y reacciones) en un solo archivo con una línea por elemento, y hay un menú en Unity que abre cada cosa en su línea."</div>
+
+</body>
+</html>

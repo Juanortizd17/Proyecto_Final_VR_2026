@@ -39,7 +39,7 @@ namespace MixLab.Tests
             shake = Object.FindFirstObjectByType<ShakeLever>();
             lever = Object.FindFirstObjectByType<TemperatureLever>();
             bottles = Object.FindObjectsByType<Bottle>(FindObjectsSortMode.None).ToDictionary(b => b.Ingredient.name);
-            Assert.AreEqual(19, bottles.Count, "19 ingredientes en la barra");
+            Assert.GreaterOrEqual(bottles.Count, 19, "Al menos los 19 ingredientes base en la barra");
             Time.timeScale = 4f;
         }
 
@@ -71,8 +71,8 @@ namespace MixLab.Tests
             Assert.AreEqual(ReactionId.Hiper, Eval(none, null, "Cafe", "Cola"));
             Assert.AreEqual(ReactionId.Azucar, Eval(none, null, "Azucar", "Azucar", "Azucar"));
             Assert.AreEqual(ReactionId.Explosion, Eval(none, null, "Cerveza", "Efervescente"));
-            Assert.AreEqual(38, gm.Recipes.Count, "38 bebidas en la carta");
-            Assert.AreEqual(17, gm.Reactions.Count, "17 reacciones en el libro");
+            Assert.GreaterOrEqual(gm.Recipes.Count, 38, "Al menos las 38 bebidas base");
+            Assert.AreEqual(System.Enum.GetValues(typeof(ReactionId)).Length, gm.Reactions.Count, "Cada tipo de reacción tiene sus datos");
             Assert.AreEqual(ReactionId.Bailarin, Eval(none, null, "Cafe", "Ron"));
             Assert.AreEqual(ReactionId.Hipo, Eval(none, null, "Soda", "Soda"));
             Assert.AreEqual(ReactionId.Agrio, Eval(none, null, "Limon", "Limon"));

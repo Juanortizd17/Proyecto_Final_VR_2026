@@ -52,7 +52,8 @@ namespace MixLab
         public bool NewRecord { get; private set; }
         public bool Won { get; private set; }
         public bool Busy { get; private set; }
-        const int stabilizeBonus = 20, explodePenalty = 30;
+        int stabilizeBonus = 20, explodePenalty = 30;
+        GameSettings S => GameSettings.Current;
         public bool Blackout { get; private set; }
         public RecipeData CurrentOrder { get; private set; }
         public string CustomerName => customer ? customer.Name : "el cliente";
@@ -93,6 +94,11 @@ namespace MixLab
         {
             Instance = this;
             save = MixSaveRepository.Load();
+            // Los números del juego vienen de Assets/Resources/AjustesDelJuego (un solo lugar para cambiarlos)
+            shiftDuration = S.duracionTurno; orderPatience = S.pacienciaPorPedido; maxKnockouts = S.desmayosParaPerder;
+            perfectPoints = S.puntosPedidoPerfecto; patiencePenalty = S.castigoPaciencia;
+            stabilizeBonus = S.bonoEstabilizar; explodePenalty = S.castigoExplosion;
+            firstEventAt = S.primerEvento; eventEvery = S.esperaEntreEventos;
             TimeLeft = shiftDuration;
             PatienceLeft = orderPatience;
         }
@@ -139,7 +145,7 @@ namespace MixLab
         {
             if (State == MixState.Playing || Busy) return;
             Score = 0; Knockouts = 0; Served = 0; Perfects = 0; NewRecord = false; Won = false;
-            ordersUntilNewCustomer = 3;
+            ordersUntilNewCustomer = S.pedidosPorClienteMax;
             TimeLeft = shiftDuration;
             glass.Empty();
             lever.ResetLever();
@@ -268,7 +274,7 @@ namespace MixLab
                 if (id == ReactionId.Perfecto)
                 {
                     Perfects++;
-                    gained = perfectPoints + Mathf.RoundToInt(PatienceRatio * 50f);
+                    gained = perfectPoints + Mathf.RoundToInt(PatienceRatio * S.bonoRapidezMaximo);
                 }
                 if (data.knockout) Knockouts++;
                 if (stabilized) { gained += stabilizeBonus; Alert("¡Mezcla estabilizada con frío! +" + stabilizeBonus); }
@@ -288,7 +294,7 @@ namespace MixLab
             bool continues = State == MixState.Playing && Knockouts < maxKnockouts && TimeLeft > 0f;
             if (continues && (data.knockout || --ordersUntilNewCustomer <= 0))
             {
-                ordersUntilNewCustomer = UnityEngine.Random.Range(2, 4);
+                ordersUntilNewCustomer = UnityEngine.Random.Range(S.pedidosPorClienteMin, S.pedidosPorClienteMax + 1);
                 yield return customer.SwapRoutine(customer.RandomOtherLook());
                 newCustomer = true;
             }
@@ -334,15 +340,15 @@ namespace MixLab
                 if (UnityEngine.Random.value < 0.5f)
                 {
                     Alert("¡HORA PICO! " + CustomerName + " tiene el doble de afán");
-                    patienceRate = 2.2f;
-                    yield return new WaitForSeconds(12f);
+                    patienceRate = S.rapidezHoraPico;
+                    yield return new WaitForSeconds(S.duracionHoraPico);
                     patienceRate = 1f;
                 }
                 else
                 {
                     Alert("¡APAGÓN! Reconoce los ingredientes sin etiquetas");
                     SetBlackout(true);
-                    yield return new WaitForSeconds(9f);
+                    yield return new WaitForSeconds(S.duracionApagon);
                     SetBlackout(false);
                 }
                 if (State == MixState.Playing) Alert("Todo volvió a la normalidad");
